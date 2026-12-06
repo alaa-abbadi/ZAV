@@ -3,7 +3,7 @@
 @settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
 import motorAxisHeight, motorMountWall from "motorInterface.kcl"
-import deckThickness, motorWebY, wheelInnerY, postX, postY, middleZ, topZ, pcbCenter, espCenter, imuCenter, pcbRiser, espRiser, imuRiser from "chassisDatums.kcl"
+import deckThickness, motorWebY, wheelInnerY, postX, postY, middleZ, topZ, pcbCenter, espCenter, espY, imuCenter, pcbRiser, espRiser, imuRiser from "chassisDatums.kcl"
 import "nema17.kcl" as motor
 import motorBracket as bracket from "motorMount.kcl"
 import "wheel.kcl" as wheel
@@ -55,7 +55,7 @@ upperRight = mirror3d(upperLeft, across = XZ)
 controlBoard = pcb
   |> translate(x = pcbCenter, z = middleZ + deckThickness + pcbRiser, global = true)
 espBoard = esp
-  |> translate(x = espCenter, z = middleZ + deckThickness + espRiser, global = true)
+  |> translate(x = espCenter, y = espY, z = middleZ + deckThickness + espRiser, global = true)
 imuBoard = imu
   |> translate(x = imuCenter, z = middleZ + deckThickness + imuRiser, global = true)
 pack = battery
