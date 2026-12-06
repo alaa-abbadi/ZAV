@@ -36,3 +36,4 @@ Backup of the previous version: `../zav-backup-before-claude-2026-12-06`.
 - PCB interface: 100 x 80 mm, 4x M3 at (±42, ±36), 7 mm bosses with heat-set inserts, ≤ 5 mm bottom-side parts, ≤ 30 mm top-side parts.
 - Print bed check (from the STEP): biggest part is the bottom deck with crash bars, 210 x 100 x 30 mm, so it needs a bed of 220 mm or more. Shroud 166 x 105 x 75. Every other part is under 150 mm.
 - Still open: horn-to-link fastening is a reference only. Finalise it after the servos arrive and the horns are measured.
+- PCB thread confirmed the interface. ESP32 module body spans x -40 to +12 (espCenter -14), USB toward -X. Tallest top parts: TMC2209 + heatsinks, 25 mm at (+30, ±24); clears the top deck by about 6 mm. Fit the (-42, +36) PCB screw before plugging in the ESP32. Servo ports are on the -Y edge, XT60 and motor plugs on the +X edge (wire slot at x = +66).
