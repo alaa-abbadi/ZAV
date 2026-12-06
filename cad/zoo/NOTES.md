@@ -29,3 +29,10 @@ Backup of the previous version: `../zav-backup-before-claude-2026-12-06`.
 - Still open: IMU is at x = −61 mm; it should move near x = 0 (over the axle) when the PCB layout allows.
 
 - Colours: glossy dark blue frame (decks, brackets, arm links), glossy black servos/motors/wheels/jaws, glossy white shroud and servo horns. Palette lives in chassisDatums.kcl (navy, glossBlack, glossWhite, gloss = roughness 12).
+
+## 2026-12-06 evening (Claude)
+
+- PCB now centred over the axle (`pcbCenter = 0`). The ESP32 devkit and MPU6050 plug into the PCB; the IMU is at the board centre, directly above the axle on the centre line. Removed the separate ESP strap bridge and IMU pad from the middle deck.
+- PCB interface: 100 x 80 mm, 4x M3 at (±42, ±36), 7 mm bosses with heat-set inserts, ≤ 5 mm bottom-side parts, ≤ 30 mm top-side parts.
+- Print bed check (from the STEP): biggest part is the bottom deck with crash bars, 210 x 100 x 30 mm, so it needs a bed of 220 mm or more. Shroud 166 x 105 x 75. Every other part is under 150 mm.
+- Still open: horn-to-link fastening is a reference only. Finalise it after the servos arrive and the horns are measured.
