@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "zav")(type "KiCad")(uri "${KIPRJMOD}/zav.pretty")(options "")(descr "ZAV custom footprints"))
+)
