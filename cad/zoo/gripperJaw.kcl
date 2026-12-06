@@ -1,0 +1,40 @@
+// ZAV parallel gripper jaw
+// Sliding finger with inset rubber pad pocket and linkage pin hole.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, glossBlack, gloss from "chassisDatums.kcl"
+fingerLength = 45mm
+fingerWidth = 9mm
+fingerHeight = 12mm
+fingerCorner = 4mm
+padLength = 21mm
+padHeight = 7mm
+padDepth = 1.6mm
+padCenterX = 8mm
+pinX = -13mm
+pinDiameter = 3.4mm
+cut = 0.2mm
+jaw = roundedBlank(
+  width = fingerLength,
+  depth = fingerWidth,
+  height = fingerHeight,
+  corner = fingerCorner,
+)
+padTool = roundedBlank(
+  width = padLength,
+  depth = padHeight,
+  height = padDepth + cut,
+  corner = 1.4mm,
+)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(
+       x = padCenterX,
+       y = -fingerWidth / 2 - cut,
+       z = fingerHeight / 2,
+       global = true,
+     )
+pin = cylinderBlank(dia = pinDiameter, height = fingerHeight + 2 * cut)
+  |> translate(x = pinX, z = -cut, global = true)
+finishedJaw = subtract(jaw, tools = [padTool, pin])
+  |> appearance(color = glossBlack, roughness = gloss)

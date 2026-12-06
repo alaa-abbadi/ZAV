@@ -1,0 +1,92 @@
+// ZAV arm link family
+// Hollow beams with paired side openings and solid bolting pads.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, clearanceDiameter, navy, gloss from "chassisDatums.kcl"
+
+export fn hollowLink(length, width, height, wall, pad) {
+  edgeRadius = 4mm
+  windowRadius = 1.1mm
+  overlap = 0.2mm
+  taper = 4mm
+  halfRoot = width / 2
+  halfTip = (width - taper) / 2
+  beamSketch = sketch(on = XY) {
+    lowerEdge = line(start = [var -38mm, var -12.5mm], end = [var 38mm, var -10.5mm])
+    distal = line(start = [var 38mm, var -10.5mm], end = [var 38mm, var 10.5mm])
+    upperEdge = line(start = [var 38mm, var 10.5mm], end = [var -38mm, var 12.5mm])
+    proximal = line(start = [var -38mm, var 12.5mm], end = [var -38mm, var -12.5mm])
+    coincident([lowerEdge.end, distal.start])
+    coincident([distal.end, upperEdge.start])
+    coincident([upperEdge.end, proximal.start])
+    coincident([proximal.end, lowerEdge.start])
+    vertical(proximal)
+    vertical(distal)
+    horizontalDistance([ORIGIN, lowerEdge.start]) == -length / 2
+    verticalDistance([ORIGIN, lowerEdge.start]) == -halfRoot
+    horizontalDistance([lowerEdge.start, lowerEdge.end]) == length
+    verticalDistance([ORIGIN, distal.start]) == -halfTip
+    distance([proximal.start, proximal.end]) == width
+    distance([distal.start, distal.end]) == width - taper
+  }
+  beam = region(
+    segments = [
+      beamSketch.lowerEdge,
+      beamSketch.distal
+    ],
+    intersectionIndex = -1,
+    direction = CCW,
+  )
+  shell = extrude(beam, length = height)
+    |> fillet(
+         radius = edgeRadius,
+         edges = [
+           {
+             sideFaces = [beam.tags.lowerEdge, beam.tags.distal]
+           },
+           {
+             sideFaces = [beam.tags.distal, beam.tags.upperEdge]
+           },
+           {
+             sideFaces = [
+               beam.tags.upperEdge,
+               beam.tags.proximal
+             ]
+           },
+           {
+             sideFaces = [
+               beam.tags.proximal,
+               beam.tags.lowerEdge
+             ]
+           }
+         ],
+       )
+  hide(beamSketch)
+  cavity = roundedBlank(
+    width = length - (2 * pad),
+    depth = width - taper - (2 * wall),
+    height = height - (2 * wall),
+    corner = windowRadius,
+  )
+    |> translate(z = wall, global = true)
+  window = roundedBlank(
+    width = length - (2 * pad) - (2 * wall),
+    depth = height - (2 * wall),
+    height = width + 2 * overlap,
+    corner = windowRadius,
+  )
+    |> rotate(axis = X, angle = 90deg, global = true)
+    |> translate(y = width / 2 + overlap, z = height / 2, global = true)
+  pin = cylinderBlank(dia = clearanceDiameter, height = height + 2 * overlap)
+    |> translate(x = (length - pad) / 2, z = -overlap, global = true)
+  pins = patternLinear3d(
+    pin,
+    instances = 2,
+    axis = -X,
+    distance = length - pad,
+    useOriginal = true,
+  )
+  return subtract(shell, tools = [cavity, window, pins])
+    |> appearance(color = navy, roughness = gloss)
+}

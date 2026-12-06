@@ -1,0 +1,10 @@
+// ZAV shared motor interface
+// Reference dimensions used by the motor and its mounting bracket.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+export motorBodyWidth = 42.3mm
+export motorBodyLength = 40mm
+export motorBossDiameter = 22mm
+export motorMountPitch = 31mm
+export motorAxisHeight = 30mm
+export motorMountWall = 5mm

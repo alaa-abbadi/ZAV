@@ -1,0 +1,113 @@
+// ZAV gripper mechanism
+// Opposed slider-crank in a nominal open pose.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import "gripperBody.kcl" as base
+import "gripperJaw.kcl" as finger
+import "sts3215.kcl" as actuator
+import pinnedBar from "pinnedBar.kcl"
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, orange, glossBlack, glossWhite, gloss, navy from "chassisDatums.kcl"
+
+bodyHalf = 26.5mm
+crankX = 8mm
+crankRadius = 8mm
+jawX = 21mm
+jawY = 18mm
+jawPinX = 8mm
+slideHeight = 11mm
+linkHeight = 5mm
+linkWidth = 8.5mm
+linkThickness = 3mm
+servoOutputZ = 5mm
+rodPitch = jawY - crankRadius
+rodAngle = 90deg
+padLength = 20.6mm
+padHeight = 6.6mm
+padThickness = 2.4mm
+padCenterX = 8mm
+padSeatY = 15.1mm
+padCenterZ = 17mm
+crankHubDiameter = 19.8mm
+mountRadius = 7mm
+mountHoleDiameter = 3.4mm
+cutAllowance = 0.2mm
+
+jaw = finger
+  |> translate(
+       x = jawX,
+       y = jawY,
+       z = slideHeight,
+       global = true,
+     )
+otherJaw = mirror3d(jaw, across = XZ)
+pad = roundedBlank(
+  width = padLength,
+  depth = padHeight,
+  height = padThickness,
+  corner = 1.4mm,
+)
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(
+       x = jawX + padCenterX,
+       y = padSeatY,
+       z = padCenterZ,
+       global = true,
+     )
+  |> appearance(color = glossBlack, roughness = gloss)
+otherPad = mirror3d(pad, across = XZ)
+crankBlank = roundedBlank(
+  width = crankHubDiameter,
+  depth = 2 * crankRadius + linkWidth,
+  height = linkThickness,
+  corner = 4mm,
+)
+crankMount = cylinderBlank(dia = mountHoleDiameter, height = linkThickness + 2 * cutAllowance)
+  |> translate(x = mountRadius, z = -cutAllowance, global = true)
+crankMounts = patternLinear3d(
+  crankMount,
+  instances = 3,
+  axis = -X,
+  distance = mountRadius,
+  useOriginal = true,
+)
+crankPin = cylinderBlank(dia = mountHoleDiameter, height = linkThickness + 2 * cutAllowance)
+  |> translate(y = crankRadius, z = -cutAllowance, global = true)
+crankPins = patternLinear3d(
+  crankPin,
+  instances = 2,
+  axis = -Y,
+  distance = 2 * crankRadius,
+  useOriginal = true,
+)
+crank = subtract(crankBlank, tools = [crankMounts, crankPins])
+  |> translate(x = crankX, z = servoOutputZ, global = true)
+  |> appearance(color = glossWhite, roughness = gloss)
+rod = pinnedBar(
+  pitch = rodPitch,
+  width = linkWidth,
+  thickness = linkThickness,
+  color = navy,
+)
+  |> rotate(axis = Z, angle = rodAngle, global = true)
+  |> translate(
+       x = (jawPinX + crankX) / 2,
+       y = (jawY + crankRadius) / 2,
+       z = linkHeight + linkThickness,
+       global = true,
+     )
+otherRod = mirror3d(rod, across = XZ)
+drive = clone(actuator)
+  |> translate(x = crankX, z = servoOutputZ, global = true)
+gripper = [
+  base,
+  jaw,
+  otherJaw,
+  pad,
+  otherPad,
+  crank,
+  rod,
+  otherRod,
+  drive
+]
+  |> translate(x = bodyHalf, global = true)

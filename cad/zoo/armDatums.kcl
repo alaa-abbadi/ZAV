@@ -1,0 +1,30 @@
+// ZAV arm geometry datums
+// Joint pitches and alternate joint angle sets for assembly review.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+export shoulderHeight = 61mm
+export upperPitch = 64mm
+export forearmPitch = 60mm
+export wristRollPitch = 28mm
+export wristPitchSpan = 20mm
+export gripperNose = 70mm
+export armWidth = 25mm
+export armDepth = 14mm
+export armWall = 3mm
+export armPad = 12mm
+export homeAngles = [
+  0deg,
+  -125deg,
+  130deg,
+  0deg,
+  -78deg,
+  0deg
+]
+export reachAngles = [
+  0deg,
+  -12deg,
+  28deg,
+  0deg,
+  -16deg,
+  0deg
+]

@@ -1,0 +1,14 @@
+// ZAV purchased deck standoff
+// Round aluminum-look M3 female-female spacer envelope.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import cylinderBlank from "geometry.kcl"
+import postLength from "chassisDatums.kcl"
+postDiameter = 7mm
+threadPilot = 2.5mm
+cutAllowance = 0.2mm
+blank = cylinderBlank(dia = postDiameter, height = postLength)
+bore = cylinderBlank(dia = threadPilot, height = postLength + 2 * cutAllowance)
+  |> translate(z = -cutAllowance, global = true)
+standoff = subtract(blank, tools = bore)
+  |> appearance(color = "#A8ACAE", metalness = 65, roughness = 38)

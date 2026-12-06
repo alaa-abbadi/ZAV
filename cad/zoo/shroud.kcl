@@ -1,0 +1,88 @@
+// ZAV snap-on wire shroud
+// Open-top perimeter shell with ventilation and internal snap ledges.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank from "geometry.kcl"
+import offWhite, middleZ, topZ, deckThickness, glossWhite, gloss from "chassisDatums.kcl"
+
+shellLength = 166mm
+shellWidth = 105mm
+shellHeight = topZ + deckThickness
+shellWall = 3.2mm
+corner = 6mm
+innerCorner = corner - shellWall
+slotWidth = 41mm
+slotHeight = 2.8mm
+slotSpacing = 8mm
+slotRows = 5
+ventBottom = 20mm
+snapLength = 12mm
+snapDepth = 4.7mm
+snapHeight = 2.8mm
+snapOffset = 46mm
+snapZ = middleZ - snapHeight
+overshoot = 0.3mm
+
+outer = roundedBlank(
+  width = shellLength,
+  depth = shellWidth,
+  height = shellHeight,
+  corner = corner,
+)
+inner = roundedBlank(
+  width = shellLength - (2 * shellWall),
+  depth = shellWidth - (2 * shellWall),
+  height = shellHeight + 2 * overshoot,
+  corner = innerCorner,
+)
+  |> translate(z = -overshoot, global = true)
+ring = subtract(outer, tools = inner)
+vent = roundedBlank(
+  width = slotWidth,
+  depth = slotHeight,
+  height = shellLength + 2 * overshoot,
+  corner = slotHeight / 2 - 0.1mm,
+)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(x = -shellLength / 2 - overshoot, z = ventBottom, global = true)
+vents = patternLinear3d(
+  vent,
+  instances = slotRows,
+  axis = Z,
+  distance = slotSpacing,
+  useOriginal = true,
+)
+wheelWindowWidth = 76mm
+wheelWindowHeight = 22mm // clears the 100 mm wheel tops
+wheelWindowRadius = 5mm
+shaftAccess = roundedBlank(
+  width = wheelWindowWidth,
+  depth = shellWidth + 2 * (wheelWindowRadius + overshoot),
+  height = wheelWindowHeight + overshoot,
+  corner = wheelWindowRadius,
+)
+  |> translate(z = -overshoot, global = true)
+vented = subtract(ring, tools = [vents, shaftAccess])
+snap = roundedBlank(
+  width = snapLength,
+  depth = snapDepth,
+  height = snapHeight,
+  corner = 1.2mm,
+)
+  |> translate(
+       x = snapOffset,
+       y = (shellWidth - shellWall - snapDepth) / 2 + 0.35mm,
+       z = snapZ,
+       global = true,
+     )
+sideSnaps = patternLinear3d(
+  snap,
+  instances = 2,
+  axis = -X,
+  distance = 2 * snapOffset,
+  useOriginal = true,
+)
+otherSnaps = mirror3d(sideSnaps, across = XZ)
+shroud = union([vented, sideSnaps, otherSnaps])
+  |> appearance(color = glossWhite, roughness = gloss)

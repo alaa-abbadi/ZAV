@@ -1,0 +1,151 @@
+// ZAV NEMA 17 motor reference
+// Mounting face at local Z = 0; shaft projects along +Z.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import motorBodyWidth, motorBodyLength, motorBossDiameter, motorMountPitch from "motorInterface.kcl"
+
+bodyWidth = motorBodyWidth
+bodyLength = motorBodyLength
+bodyCornerChamfer = 3mm
+bossDiameter = motorBossDiameter
+bossHeight = 2mm
+shaftDiameter = 5mm
+shaftProjection = 24mm
+shaftFlatDepth = 0.5mm
+shaftFlatLength = 15mm
+mountHolePitch = motorMountPitch
+mountThreadMajorDiameter = 3mm
+mountTapDrillDiameter = 2.5mm
+mountHoleDepth = 4.5mm
+booleanOverlap = 0.2mm
+
+bodyHalf = bodyWidth / 2
+shaftRadius = shaftDiameter / 2
+mountHalfPitch = mountHolePitch / 2
+shaftFlatY = shaftRadius - shaftFlatDepth
+flatCutterWidth = shaftDiameter * 2
+flatCutterHeight = shaftDiameter
+
+housingSketch = sketch(on = XY) {
+  bottom = line(start = [var -21.15mm, var -21.15mm], end = [var 21.15mm, var -21.15mm])
+  right = line(start = [var 21.15mm, var -21.15mm], end = [var 21.15mm, var 21.15mm])
+  top = line(start = [var 21.15mm, var 21.15mm], end = [var -21.15mm, var 21.15mm])
+  left = line(start = [var -21.15mm, var 21.15mm], end = [var -21.15mm, var -21.15mm])
+  coincident([bottom.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, bottom.start])
+  horizontal(bottom)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, bottom.start]) == -bodyHalf
+  verticalDistance([ORIGIN, bottom.start]) == -bodyHalf
+  distance([bottom.start, bottom.end]) == bodyWidth
+  distance([right.start, right.end]) == bodyWidth
+}
+housingProfile = region(
+  segments = [
+    housingSketch.bottom,
+    housingSketch.right
+  ],
+  intersectionIndex = -1,
+  direction = CCW,
+)
+housingBlank = extrude(housingProfile, length = -bodyLength)
+housingChamfered = chamfer(
+  housingBlank,
+  length = bodyCornerChamfer,
+  edges = [
+    {
+      sideFaces = [
+        housingProfile.tags.bottom,
+        housingProfile.tags.right
+      ]
+    },
+    {
+      sideFaces = [
+        housingProfile.tags.right,
+        housingProfile.tags.top
+      ]
+    },
+    {
+      sideFaces = [
+        housingProfile.tags.top,
+        housingProfile.tags.left
+      ]
+    },
+    {
+      sideFaces = [
+        housingProfile.tags.left,
+        housingProfile.tags.bottom
+      ]
+    }
+  ],
+)
+
+bossSketch = sketch(on = offsetPlane(XY, offset = -booleanOverlap)) {
+  pilot = circle(start = [var 11mm, var 0mm], center = [var 0mm, var 0mm])
+  coincident([pilot.center, ORIGIN])
+  horizontal([pilot.center, pilot.start])
+  diameter(pilot) == bossDiameter
+}
+boss = extrude(region(segments = [bossSketch.pilot]), length = bossHeight + booleanOverlap)
+housingWithBoss = union([housingChamfered, boss])
+
+mountSketch = sketch(on = offsetPlane(XY, offset = booleanOverlap)) {
+  tapping = circle(start = [var 16.75mm, var 15.5mm], center = [var 15.5mm, var 15.5mm])
+  horizontalDistance([ORIGIN, tapping.center]) == mountHalfPitch
+  verticalDistance([ORIGIN, tapping.center]) == mountHalfPitch
+  horizontal([tapping.center, tapping.start])
+  diameter(tapping) == mountTapDrillDiameter
+}
+mountCutter = extrude(region(segments = [mountSketch.tapping]), length = -(mountHoleDepth + booleanOverlap))
+mountCutters = patternCircular3d(
+  mountCutter,
+  instances = 4,
+  axis = Z,
+  center = [0mm, 0mm, 0mm],
+  arcDegrees = 360deg,
+  useOriginal = true,
+)
+motorHousing = subtract(housingWithBoss, tools = mountCutters)
+  |> appearance(color = "#0A0B0D", roughness = 12)
+
+shaftSketch = sketch(on = offsetPlane(XY, offset = bossHeight)) {
+  journal = circle(start = [var 2.5mm, var 0mm], center = [var 0mm, var 0mm])
+  coincident([journal.center, ORIGIN])
+  horizontal([journal.center, journal.start])
+  diameter(journal) == shaftDiameter
+}
+shaftBlank = extrude(region(segments = [shaftSketch.journal]), length = shaftProjection - bossHeight)
+
+flatSketch = sketch(on = offsetPlane(XY, offset = shaftProjection - shaftFlatLength)) {
+  flatEdge = line(start = [var -5mm, var 2mm], end = [var 5mm, var 2mm])
+  right = line(start = [var 5mm, var 2mm], end = [var 5mm, var 7mm])
+  top = line(start = [var 5mm, var 7mm], end = [var -5mm, var 7mm])
+  left = line(start = [var -5mm, var 7mm], end = [var -5mm, var 2mm])
+  coincident([flatEdge.end, right.start])
+  coincident([right.end, top.start])
+  coincident([top.end, left.start])
+  coincident([left.end, flatEdge.start])
+  horizontal(flatEdge)
+  vertical(right)
+  horizontal(top)
+  vertical(left)
+  horizontalDistance([ORIGIN, flatEdge.start]) == -flatCutterWidth / 2
+  verticalDistance([ORIGIN, flatEdge.start]) == shaftFlatY
+  distance([flatEdge.start, flatEdge.end]) == flatCutterWidth
+  distance([right.start, right.end]) == flatCutterHeight
+}
+flatCutter = extrude(region(segments = [flatSketch.flatEdge, flatSketch.right], intersectionIndex = -1, direction = CCW), length = shaftFlatLength + booleanOverlap)
+motorShaft = subtract(shaftBlank, tools = [flatCutter])
+  |> appearance(color = "#A9AEB2", metalness = 75, roughness = 32)
+
+hide(housingSketch)
+hide(bossSketch)
+hide(mountSketch)
+hide(shaftSketch)
+hide(flatSketch)
+
+motorReference = [motorHousing, motorShaft]

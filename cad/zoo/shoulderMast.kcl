@@ -1,0 +1,33 @@
+// ZAV shoulder support
+// Lightened mast supporting the transverse shoulder axis.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, clearanceDiameter, navy, gloss from "chassisDatums.kcl"
+import shoulderHeight from "armDatums.kcl"
+
+mastLength = 31mm
+mastWidth = 32mm
+mastCorner = 5mm
+baseHeight = 4mm
+wall = 3mm
+windowStart = 10mm
+windowEnd = shoulderHeight - 16mm
+cutterAllowance = 0.2mm
+blank = roundedBlank(
+  width = mastLength,
+  depth = mastWidth,
+  height = shoulderHeight + 1mm - baseHeight,
+  corner = mastCorner,
+)
+  |> translate(z = baseHeight, global = true)
+window = roundedBlank(
+  width = mastLength - (2 * wall),
+  depth = windowEnd - windowStart,
+  height = mastWidth + 2 * cutterAllowance,
+  corner = 4mm,
+)
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(y = mastWidth / 2 + cutterAllowance, z = (windowEnd + windowStart) / 2, global = true)
+mast = subtract(blank, tools = window)
+  |> appearance(color = navy, roughness = gloss)

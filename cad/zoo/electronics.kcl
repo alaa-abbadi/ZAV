@@ -1,0 +1,34 @@
+// ZAV electronics envelope set
+// Provisional board and battery outlines for packaging review.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank from "geometry.kcl"
+
+export pcb = roundedBlank(
+  width = 100mm,
+  depth = 80mm,
+  height = 1.6mm,
+  corner = 1mm,
+)
+  |> appearance(color = "#304740")
+export esp = roundedBlank(
+  width = 55mm,
+  depth = 28mm,
+  height = 8mm,
+  corner = 1mm,
+)
+  |> appearance(color = "#273332")
+export imu = roundedBlank(
+  width = 21mm,
+  depth = 16mm,
+  height = 3mm,
+  corner = 1mm,
+)
+  |> appearance(color = "#315353")
+export battery = roundedBlank(
+  width = 105mm,
+  depth = 35mm,
+  height = 25mm,
+  corner = 3mm,
+)
+  |> appearance(color = "#53595A", roughness = 78)

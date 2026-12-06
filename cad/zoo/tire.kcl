@@ -1,0 +1,16 @@
+// ZAV tire ring
+// Nominal TPU band captured in the PETG wheel groove.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import cylinderBlank from "geometry.kcl"
+import wheelRadius, wheelWidth from "chassisDatums.kcl"
+bandWidth = 5.8mm
+bandSeatRadius = wheelRadius - 2.5mm
+bandRadius = wheelRadius + 0.5mm
+extra = 0.2mm
+outerBand = cylinderBlank(dia = 2 * bandRadius, height = bandWidth)
+innerBand = cylinderBlank(dia = 2 * bandSeatRadius, height = bandWidth + 2 * extra)
+  |> translate(z = -extra, global = true)
+tire = subtract(outerBand, tools = innerBand)
+  |> translate(z = (wheelWidth - bandWidth) / 2, global = true)
+  |> appearance(color = "#232526", roughness = 97)

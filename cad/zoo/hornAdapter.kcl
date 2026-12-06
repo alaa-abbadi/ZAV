@@ -1,0 +1,26 @@
+// ZAV horn adapter
+// M3 output flange for the specified Feetech 14 mm horn bolt circle.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import cylinderBlank from "geometry.kcl"
+import orange, clearanceDiameter, glossWhite, gloss from "chassisDatums.kcl"
+
+adapterDiameter = 24mm
+adapterThickness = 4mm
+hornPitch = 14mm
+centerAccess = 4mm
+allowance = 0.2mm
+blank = cylinderBlank(dia = adapterDiameter, height = adapterThickness)
+centerCut = cylinderBlank(dia = centerAccess, height = adapterThickness + 2 * allowance)
+  |> translate(z = -allowance, global = true)
+boltCut = cylinderBlank(dia = clearanceDiameter, height = adapterThickness + 2 * allowance)
+  |> translate(x = hornPitch / 2, z = -allowance, global = true)
+boltCuts = patternCircular3d(
+  boltCut,
+  instances = 4,
+  axis = Z,
+  center = [0mm, 0mm, 0mm],
+  useOriginal = true,
+)
+flange = subtract(blank, tools = [centerCut, boltCuts])
+  |> appearance(color = glossWhite, roughness = gloss)

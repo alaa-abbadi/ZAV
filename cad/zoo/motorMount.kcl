@@ -1,0 +1,242 @@
+// ZAV motor mounting bracket
+// Reinforced face-mount angle with deck fastening pattern.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import motorBodyWidth, motorBossDiameter, motorMountPitch, motorAxisHeight, motorMountWall from "motorInterface.kcl"
+
+bracketWidth = 70mm
+footLength = 48mm
+footThickness = 5mm
+webHeight = 55mm
+webThickness = motorMountWall
+outerFilletRadius = 5mm
+outerChamfer = 3mm
+pilotClearance = 0.6mm
+pilotDiameter = motorBossDiameter + pilotClearance
+pilotRadius = pilotDiameter / 2
+teardropTangent = pilotRadius * 0.7071067811865476
+teardropPeak = teardropTangent * 2
+motorBoltDiameter = 3.4mm
+motorBoltPitch = motorMountPitch
+motorHeadRecessDiameter = 6.2mm
+motorHeadRecessDepth = 2mm
+deckBoltDiameter = 3.4mm
+deckBoltHalfWidth = 29.5mm
+deckBoltFirstY = 11mm
+deckBoltSecondY = 42mm
+gussetThickness = 3mm
+gussetLeg = 20mm
+gussetMotorClearance = 1.05mm
+gussetInnerX = motorBodyWidth / 2 + gussetMotorClearance
+booleanOverlap = 0.2mm
+
+bracketSketch = sketch(on = YZ) {
+  bottom = line(start = [var 0mm, var 0mm], end = [var 60mm, var 0mm])
+  back = line(start = [var 60mm, var 0mm], end = [var 60mm, var 5mm])
+  shelf = line(start = [var 60mm, var 5mm], end = [var 5mm, var 5mm])
+  inside = line(start = [var 5mm, var 5mm], end = [var 5mm, var 55mm])
+  top = line(start = [var 5mm, var 55mm], end = [var 0mm, var 55mm])
+  front = line(start = [var 0mm, var 55mm], end = [var 0mm, var 0mm])
+  coincident([bottom.end, back.start])
+  coincident([back.end, shelf.start])
+  coincident([shelf.end, inside.start])
+  coincident([inside.end, top.start])
+  coincident([top.end, front.start])
+  coincident([front.end, bottom.start])
+  coincident([bottom.start, ORIGIN])
+  horizontal(bottom)
+  vertical(back)
+  horizontal(shelf)
+  vertical(inside)
+  horizontal(top)
+  vertical(front)
+  distance([bottom.start, bottom.end]) == footLength
+  distance([back.start, back.end]) == footThickness
+  distance([top.start, top.end]) == webThickness
+  distance([front.start, front.end]) == webHeight
+}
+bracketProfile = region(
+  segments = [
+    bracketSketch.bottom,
+    bracketSketch.back
+  ],
+  intersectionIndex = -1,
+  direction = CCW,
+)
+bracketBlank = extrude(
+  bracketProfile,
+  length = bracketWidth,
+  symmetric = true,
+  tagStart = $leftEnd,
+  tagEnd = $rightEnd,
+)
+bracketRounded = fillet(
+  bracketBlank,
+  radius = outerFilletRadius,
+  edges = [
+    {
+      sideFaces = [bracketProfile.tags.top, leftEnd]
+    },
+    {
+      sideFaces = [bracketProfile.tags.top, rightEnd]
+    }
+  ],
+)
+bracketCore = chamfer(
+  bracketRounded,
+  length = outerChamfer,
+  edges = [
+    {
+      sideFaces = [bracketProfile.tags.back, leftEnd]
+    },
+    {
+      sideFaces = [bracketProfile.tags.back, rightEnd]
+    }
+  ],
+)
+gussetSketch = sketch(on = offsetPlane(YZ, offset = gussetInnerX)) {
+  base = line(start = [var 4.8mm, var 4.8mm], end = [var 25mm, var 4.8mm])
+  slope = line(start = [var 25mm, var 4.8mm], end = [var 4.8mm, var 25mm])
+  upright = line(start = [var 4.8mm, var 25mm], end = [var 4.8mm, var 4.8mm])
+  coincident([base.end, slope.start])
+  coincident([slope.end, upright.start])
+  coincident([upright.end, base.start])
+  horizontal(base)
+  vertical(upright)
+  horizontalDistance([ORIGIN, base.start]) == webThickness - booleanOverlap
+  verticalDistance([ORIGIN, base.start]) == footThickness - booleanOverlap
+  distance([base.start, base.end]) == gussetLeg + booleanOverlap
+  distance([upright.start, upright.end]) == gussetLeg + booleanOverlap
+}
+gussetRegion = region(segments = [gussetSketch.base, gussetSketch.slope], intersectionIndex = -1, direction = CCW)
+rightGusset = extrude(gussetRegion, length = gussetThickness)
+gussets = patternLinear3d(
+  rightGusset,
+  instances = 2,
+  axis = [-1, 0, 0],
+  distance = 2 * gussetInnerX + gussetThickness,
+  useOriginal = true,
+)
+reinforcedBracket = union([bracketCore, gussets])
+
+motorCutPlane = {
+  origin = {
+    x = 0mm,
+    y = webThickness + booleanOverlap,
+    z = motorAxisHeight
+  },
+  xAxis = { x = 1, y = 0, z = 0 },
+  yAxis = { x = 0, y = 0, z = 1 }
+}
+pilotSketch = sketch(on = motorCutPlane) {
+  round = arc(start = [var -8mm, var 8mm], end = [var 8mm, var 8mm], center = [var 0mm, var 0mm])
+  rightRoof = line(start = [var 8mm, var 8mm], end = [var 0mm, var 16mm])
+  leftRoof = line(start = [var 0mm, var 16mm], end = [var -8mm, var 8mm])
+  coincident([round.end, rightRoof.start])
+  coincident([rightRoof.end, leftRoof.start])
+  coincident([leftRoof.end, round.start])
+  coincident([round.center, ORIGIN])
+  radius(round) == pilotRadius
+  horizontalDistance([ORIGIN, round.start]) == -teardropTangent
+  horizontalDistance([ORIGIN, round.end]) == teardropTangent
+  vertical([ORIGIN, rightRoof.end])
+  verticalDistance([ORIGIN, rightRoof.end]) == teardropPeak
+}
+pilotRegion = region(
+  segments = [
+    pilotSketch.round,
+    pilotSketch.rightRoof
+  ],
+  intersectionIndex = -1,
+  direction = CCW,
+)
+pilotCutter = extrude(pilotRegion, length = webThickness + 2 * booleanOverlap)
+
+motorBoltSketch = sketch(on = motorCutPlane) {
+  bolt = circle(start = [var 17.2mm, var 15.5mm], center = [var 15.5mm, var 15.5mm])
+  horizontalDistance([ORIGIN, bolt.center]) == motorBoltPitch / 2
+  verticalDistance([ORIGIN, bolt.center]) == motorBoltPitch / 2
+  horizontal([bolt.center, bolt.start])
+  diameter(bolt) == motorBoltDiameter
+}
+motorBoltCutter = extrude(region(segments = [motorBoltSketch.bolt]), length = webThickness + 2 * booleanOverlap)
+motorBoltCutters = patternCircular3d(
+  motorBoltCutter,
+  instances = 4,
+  axis = Y,
+  center = [0mm, 0mm, motorAxisHeight],
+  arcDegrees = 360deg,
+  useOriginal = true,
+)
+faceDrilled = subtract(reinforcedBracket, tools = [pilotCutter, motorBoltCutters])
+
+headCutPlane = {
+  origin = {
+    x = 0mm,
+    y = motorHeadRecessDepth,
+    z = motorAxisHeight
+  },
+  xAxis = { x = 1, y = 0, z = 0 },
+  yAxis = { x = 0, y = 0, z = 1 }
+}
+headSketch = sketch(on = headCutPlane) {
+  recess = circle(start = [var 18.6mm, var 15.5mm], center = [var 15.5mm, var 15.5mm])
+  horizontalDistance([ORIGIN, recess.center]) == motorBoltPitch / 2
+  verticalDistance([ORIGIN, recess.center]) == motorBoltPitch / 2
+  horizontal([recess.center, recess.start])
+  diameter(recess) == motorHeadRecessDiameter
+}
+headCutter = extrude(region(segments = [headSketch.recess]), length = motorHeadRecessDepth + booleanOverlap)
+headCutters = patternCircular3d(
+  headCutter,
+  instances = 4,
+  axis = Y,
+  center = [0mm, 0mm, motorAxisHeight],
+  arcDegrees = 360deg,
+  useOriginal = true,
+)
+faceRecessed = subtract(faceDrilled, tools = headCutters)
+
+deckBoltSketch = sketch(on = offsetPlane(XY, offset = -booleanOverlap)) {
+  frontLeft = circle(start = [var -27.8mm, var 11mm], center = [var -29.5mm, var 11mm])
+  frontRight = circle(start = [var 31.2mm, var 11mm], center = [var 29.5mm, var 11mm])
+  backLeft = circle(start = [var -27.8mm, var 50mm], center = [var -29.5mm, var 50mm])
+  backRight = circle(start = [var 31.2mm, var 50mm], center = [var 29.5mm, var 50mm])
+  horizontalDistance([ORIGIN, frontLeft.center]) == -deckBoltHalfWidth
+  verticalDistance([ORIGIN, frontLeft.center]) == deckBoltFirstY
+  horizontal([frontLeft.center, frontLeft.start])
+  diameter(frontLeft) == deckBoltDiameter
+  horizontal([frontLeft.center, frontRight.center])
+  horizontalDistance([frontLeft.center, frontRight.center]) == 2 * deckBoltHalfWidth
+  horizontal([frontRight.center, frontRight.start])
+  diameter(frontRight) == deckBoltDiameter
+  vertical([frontLeft.center, backLeft.center])
+  verticalDistance([frontLeft.center, backLeft.center]) == deckBoltSecondY - deckBoltFirstY
+  horizontal([backLeft.center, backLeft.start])
+  diameter(backLeft) == deckBoltDiameter
+  horizontal([backLeft.center, backRight.center])
+  vertical([frontRight.center, backRight.center])
+  horizontal([backRight.center, backRight.start])
+  diameter(backRight) == deckBoltDiameter
+}
+frontLeftCutter = extrude(region(segments = [deckBoltSketch.frontLeft]), length = footThickness + 2 * booleanOverlap)
+frontRightCutter = extrude(region(segments = [deckBoltSketch.frontRight]), length = footThickness + 2 * booleanOverlap)
+backLeftCutter = extrude(region(segments = [deckBoltSketch.backLeft]), length = footThickness + 2 * booleanOverlap)
+backRightCutter = extrude(region(segments = [deckBoltSketch.backRight]), length = footThickness + 2 * booleanOverlap)
+export motorBracket = subtract(
+  faceRecessed,
+  tools = [
+    frontLeftCutter,
+    frontRightCutter,
+    backLeftCutter,
+    backRightCutter
+  ],
+)
+  |> appearance(color = "#0B1F4D", roughness = 12)
+
+hide(bracketSketch)
+hide(gussetSketch)
+hide(pilotSketch)
+hide(motorBoltSketch)
+hide(headSketch)
+hide(deckBoltSketch)

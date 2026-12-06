@@ -1,0 +1,109 @@
+// ZAV articulated arm assembly
+// Serial J1–J6 joints with a replaceable gripper module.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import upperPitch, forearmPitch, wristRollPitch, wristPitchSpan, shoulderHeight, armWidth, armDepth, armWall, armPad from "armDatums.kcl"
+import hollowLink from "armLink.kcl"
+import wristCarrier from "wristCarrier.kcl"
+import "sts3215.kcl" as servo
+import "hornAdapter.kcl" as adapter
+import "shoulderMast.kcl" as mast
+import "gripper.kcl" as gripper
+
+export fn assembleArm(angles) {
+  linkOverhang = 12mm
+  clevisOffset = 13mm
+  rollOffset = 9mm
+  upper = hollowLink(
+    length = upperPitch + linkOverhang,
+    width = armWidth,
+    height = armDepth,
+    wall = armWall,
+    pad = armPad,
+  )
+    |> translate(
+         x = upperPitch / 2,
+         y = clevisOffset,
+         z = -armDepth / 2,
+         global = true,
+       )
+  lower = hollowLink(
+    length = forearmPitch + linkOverhang,
+    width = armWidth - 2mm,
+    height = armDepth,
+    wall = armWall,
+    pad = armPad,
+  )
+    |> translate(
+         x = forearmPitch / 2,
+         y = -clevisOffset,
+         z = -armDepth / 2,
+         global = true,
+       )
+  j2 = clone(servo)
+    |> rotate(axis = X, angle = -90deg, global = true)
+  j3 = clone(servo)
+    |> rotate(axis = X, angle = 90deg, global = true)
+    |> translate(x = upperPitch, global = true)
+  j4 = clone(servo)
+    |> rotate(axis = Y, angle = 90deg, global = true)
+    |> translate(x = forearmPitch, z = -rollOffset, global = true)
+  wristHousing = clone(servo)
+    |> rotate(axis = X, angle = -90deg, global = true)
+    |> translate(x = wristRollPitch, z = rollOffset, global = true)
+  j6 = clone(servo)
+    |> rotate(axis = Y, angle = 90deg, global = true)
+    |> translate(x = wristPitchSpan, z = -rollOffset, global = true)
+  terminal = [
+    gripper,
+    clone(adapter)
+      |> rotate(axis = Y, angle = 90deg, global = true)
+  ]
+    |> rotate(axis = X, angle = angles[5], global = true)
+    |> translate(x = wristPitchSpan, z = -rollOffset, global = true)
+  wristPitch = [
+    j6,
+    terminal,
+    wristCarrier(span = wristPitchSpan, offset = -rollOffset, side = -1),
+    clone(adapter)
+      |> rotate(axis = X, angle = -90deg, global = true)
+  ]
+    |> rotate(axis = Y, angle = angles[4], global = true)
+    |> translate(x = wristRollPitch, z = rollOffset, global = true)
+  wristRoll = [
+    wristHousing,
+    wristPitch,
+    wristCarrier(span = wristRollPitch, offset = rollOffset, side = 1),
+    clone(adapter)
+      |> rotate(axis = Y, angle = 90deg, global = true)
+  ]
+    |> rotate(axis = X, angle = angles[3], global = true)
+    |> translate(x = forearmPitch, z = -rollOffset, global = true)
+  elbow = [
+    lower,
+    j4,
+    wristRoll,
+    clone(adapter)
+      |> rotate(axis = X, angle = 90deg, global = true)
+  ]
+    |> rotate(axis = Y, angle = angles[2], global = true)
+    |> translate(x = upperPitch, global = true)
+  shoulder = [
+    upper,
+    j3,
+    elbow,
+    clone(adapter)
+      |> rotate(axis = X, angle = -90deg, global = true)
+  ]
+    |> rotate(axis = Y, angle = angles[1], global = true)
+    |> translate(z = shoulderHeight, global = true)
+  turret = [
+    mast,
+    j2
+      |> translate(z = shoulderHeight, global = true),
+    shoulder,
+    adapter
+  ]
+    |> rotate(axis = Z, angle = angles[0], global = true)
+  return [servo, turret]
+}

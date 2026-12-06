@@ -1,0 +1,139 @@
+// ZAV middle electronics deck
+// PCB, ESP32 and centered IMU carrier with provisional footprints.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import deckThickness, postX, postY, clearanceDiameter, insertDiameter, insertDepth, graphite, navy, gloss from "chassisDatums.kcl"
+
+carrierWidth = 148mm
+carrierDepth = 94mm
+corner = 5mm
+pcbLength = 100mm
+pcbWidth = 80mm
+espLength = 55mm
+espWidth = 28mm
+imuLength = 21mm
+imuWidth = 16mm
+import pcbCenter, imuCenter, espRiser, imuRiser, pcbRiser from "chassisDatums.kcl"
+pcbPitchX = 84mm
+pcbPitchY = 72mm
+bossDia = 10mm
+edgeClearance = 0.4mm
+overlap = 0.2mm
+
+blank = roundedBlank(
+  width = carrierWidth,
+  depth = carrierDepth,
+  height = deckThickness,
+  corner = corner,
+)
+pcbBoss = cylinderBlank(dia = bossDia, height = pcbRiser + overlap)
+  |> translate(
+       x = pcbCenter + pcbPitchX / 2,
+       y = pcbPitchY / 2,
+       z = deckThickness - overlap,
+       global = true,
+     )
+pcbAcross = patternLinear3d(
+  pcbBoss,
+  instances = 2,
+  axis = -X,
+  distance = pcbPitchX,
+  useOriginal = true,
+)
+pcbOther = mirror3d(pcbAcross, across = XZ)
+// Strap carrier is integral and supports the ESP32 above the adjacent PCB.
+espBridge = roundedBlank(
+  width = 12mm,
+  depth = carrierDepth - 4mm,
+  height = espRiser + overlap,
+  corner = 3mm,
+)
+  |> translate(x = -44mm, z = deckThickness - overlap, global = true)
+imuPad = roundedBlank(
+  width = imuLength + 2 * edgeClearance,
+  depth = imuWidth + 2 * edgeClearance,
+  height = imuRiser + overlap,
+  corner = 2mm,
+)
+  |> translate(x = imuCenter, z = deckThickness - overlap, global = true)
+carrier = union([
+  blank,
+  pcbAcross,
+  pcbOther,
+  espBridge,
+  imuPad
+])
+postCut = cylinderBlank(dia = clearanceDiameter, height = deckThickness + 2 * overlap)
+  |> translate(
+       x = postX,
+       y = postY,
+       z = -overlap,
+       global = true,
+     )
+postAcross = patternLinear3d(
+  postCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * postX,
+  useOriginal = true,
+)
+postOther = mirror3d(postAcross, across = XZ)
+pcbCut = cylinderBlank(dia = insertDiameter, height = insertDepth + overlap)
+  |> translate(
+       x = pcbCenter + pcbPitchX / 2,
+       y = pcbPitchY / 2,
+       z = deckThickness + pcbRiser - insertDepth,
+       global = true,
+     )
+pcbCutAcross = patternLinear3d(
+  pcbCut,
+  instances = 2,
+  axis = -X,
+  distance = pcbPitchX,
+  useOriginal = true,
+)
+pcbCutOther = mirror3d(pcbCutAcross, across = XZ)
+imuCut = cylinderBlank(dia = insertDiameter, height = insertDepth + overlap)
+  |> translate(
+       x = imuCenter,
+       y = imuWidth / 2 - 3mm,
+       z = deckThickness + imuRiser - insertDepth,
+       global = true,
+     )
+imuOther = mirror3d(imuCut, across = XZ)
+espTie = roundedBlank(
+  width = 4mm,
+  depth = 5mm,
+  height = deckThickness + espRiser + 2 * overlap,
+  corner = 1mm,
+)
+  |> translate(
+       x = -44mm,
+       y = espWidth / 2 + 5mm,
+       z = -overlap,
+       global = true,
+     )
+espTieOther = mirror3d(espTie, across = XZ)
+wireSlot = roundedBlank(
+  width = 10mm,
+  depth = 20mm,
+  height = deckThickness + 2 * overlap,
+  corner = 3mm,
+)
+  |> translate(x = 66mm, z = -overlap, global = true)
+middleDeck = subtract(
+  carrier,
+  tools = [
+    postAcross,
+    postOther,
+    pcbCutAcross,
+    pcbCutOther,
+    imuCut,
+    imuOther,
+    espTie,
+    espTieOther,
+    wireSlot
+  ],
+)
+  |> appearance(color = navy, roughness = gloss)
