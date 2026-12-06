@@ -1,0 +1,40 @@
+# --- macOS ---
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Editors ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- PlatformIO ---
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# --- KiCad (keep project, ignore junk) ---
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.bak
+*.lck
+\#auto_saved_files#
+_autosave-*
+~*.lck
+# gerbers are regenerated; commit only the zip you actually ordered
+pcb/gerbers/*.g*
+pcb/gerbers/*.drl
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Secrets (WiFi passwords etc.) ---
+.env
+firmware/include/secrets.h
