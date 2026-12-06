@@ -20,7 +20,7 @@ export bridgeFootX = 18mm
 export bridgeFootHeight = 4mm
 // Electronics: the PCB is centred over the axle. ESP32 devkit and MPU6050 plug into it.
 export pcbCenter = 0mm
-export espCenter = -20mm
+export espCenter = -14mm // module body x -40..+12 per PCB layout
 export espY = 24mm
 export imuCenter = 0mm // IMU sits on the PCB, directly above the axle
 export pcbRiser = 7mm
