@@ -1,0 +1,64 @@
+// ZAV drive wheel
+// Grooved PETG rim with an M3 insert seat and D-shaft hub.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import cylinderBlank, roundedBlank from "geometry.kcl"
+import wheelRadius, wheelWidth, insertDiameter, insertDepth, graphite, glossBlack, gloss from "chassisDatums.kcl"
+
+grooveWidth = 6mm
+grooveDepth = 2.5mm
+rimWall = 3mm
+webThickness = 4mm
+hubDiameter = 22mm
+hubEngagement = 16.6mm
+shaftFitDiameter = 5.3mm
+shaftFlatHeight = 2.15mm
+shaftFlatStart = 6mm
+setScrewZ = 11mm
+setScrewPilot = 3mm
+overlap = 0.25mm
+rimLip = (wheelWidth - grooveWidth) / 2
+
+rimBlank = cylinderBlank(dia = 2 * wheelRadius, height = wheelWidth)
+grooveOuter = cylinderBlank(dia = 2 * wheelRadius + 2 * overlap, height = grooveWidth)
+  |> translate(z = rimLip, global = true)
+grooveInner = cylinderBlank(dia = 2 * (wheelRadius - grooveDepth), height = grooveWidth + 2 * overlap)
+  |> translate(z = rimLip - overlap, global = true)
+groove = subtract(grooveOuter, tools = grooveInner)
+grooved = subtract(rimBlank, tools = groove)
+lighteningOuter = cylinderBlank(dia = 2 * (wheelRadius - grooveDepth - rimWall), height = wheelWidth - webThickness + overlap)
+  |> translate(z = -overlap, global = true)
+lighteningInner = cylinderBlank(dia = hubDiameter, height = wheelWidth - webThickness + 3 * overlap)
+  |> translate(z = -2 * overlap, global = true)
+lightening = subtract(lighteningOuter, tools = lighteningInner)
+wheelBlank = subtract(grooved, tools = lightening)
+shaftTool = cylinderBlank(dia = shaftFitDiameter, height = hubEngagement + overlap)
+  |> translate(z = -overlap, global = true)
+flatTool = roundedBlank(
+  width = 12mm,
+  depth = 8mm,
+  height = hubEngagement - shaftFlatStart + overlap,
+  corner = 0.5mm,
+)
+  |> translate(y = shaftFlatHeight + 4mm, z = shaftFlatStart, global = true)
+shaftBore = subtract(shaftTool, tools = flatTool)
+insertSeat = cylinderBlank(dia = insertDiameter, height = insertDepth + overlap)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(y = hubDiameter / 2 - insertDepth, z = setScrewZ, global = true)
+setScrewBore = cylinderBlank(dia = setScrewPilot, height = hubDiameter / 2 + overlap)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(y = shaftFlatHeight - overlap, z = setScrewZ, global = true)
+// Radial access through the rim for the insert and set screw.
+access = cylinderBlank(dia = 5.5mm, height = wheelRadius - 15mm)
+  |> rotate(axis = X, angle = -90deg, global = true)
+  |> translate(y = 16mm, z = setScrewZ, global = true)
+wheel = subtract(
+  wheelBlank,
+  tools = [
+    shaftBore,
+    setScrewBore,
+    access,
+    insertSeat
+  ],
+)
+  |> appearance(color = glossBlack, roughness = gloss)

@@ -1,0 +1,57 @@
+// ZAV geometry utilities
+// Shared dimension-driven blank and cutter profiles.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+export fn roundedBlank(width, depth, height, corner) {
+  profile = sketch(on = XY) {
+    a = line(start = [var -15mm, var -15mm], end = [var 15mm, var -15mm])
+    b = line(start = [var 15mm, var -15mm], end = [var 15mm, var 15mm])
+    c = line(start = [var 15mm, var 15mm], end = [var -15mm, var 15mm])
+    d = line(start = [var -15mm, var 15mm], end = [var -15mm, var -15mm])
+    coincident([a.end, b.start])
+    coincident([b.end, c.start])
+    coincident([c.end, d.start])
+    coincident([d.end, a.start])
+    horizontal(a)
+    vertical(b)
+    horizontal(c)
+    vertical(d)
+    horizontalDistance([ORIGIN, a.start]) == -width / 2
+    verticalDistance([ORIGIN, a.start]) == -depth / 2
+    distance([a.start, a.end]) == width
+    distance([b.start, b.end]) == depth
+  }
+  outline = region(segments = [profile.a, profile.b], intersectionIndex = -1, direction = CCW)
+  blank = extrude(outline, length = height)
+  hide(profile)
+  return fillet(
+    blank,
+    radius = corner,
+    edges = [
+      {
+        sideFaces = [outline.tags.a, outline.tags.b]
+      },
+      {
+        sideFaces = [outline.tags.b, outline.tags.c]
+      },
+      {
+        sideFaces = [outline.tags.c, outline.tags.d]
+      },
+      {
+        sideFaces = [outline.tags.d, outline.tags.a]
+      }
+    ],
+  )
+}
+
+export fn cylinderBlank(dia, height) {
+  profile = sketch(on = XY) {
+    edge = circle(center = [var 0mm, var 0mm], start = [var 5mm, var 0mm])
+    coincident([edge.center, ORIGIN])
+    horizontal([edge.center, edge.start])
+    diameter(edge) == dia
+  }
+  solid = extrude(region(segments = [profile.edge]), length = height)
+  hide(profile)
+  return solid
+}

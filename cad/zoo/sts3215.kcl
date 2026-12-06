@@ -1,0 +1,43 @@
+// ZAV STS3215 servo reference
+// Horn center is local origin; output is along local +Z.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, orange, glossBlack, glossWhite, gloss from "chassisDatums.kcl"
+
+export servoLength = 45.2mm
+export servoWidth = 24.7mm
+export servoHeight = 35mm
+servoCorner = 3mm
+hornOffset = 12.5mm
+hornDiameter = 19.95mm
+hornThickness = 4.5mm
+hornPitchDiameter = 14mm
+hornDrill = 2.5mm
+axisHoleDiameter = 3.2mm
+overshoot = 0.2mm
+
+housing = roundedBlank(
+  width = servoLength,
+  depth = servoWidth,
+  height = servoHeight,
+  corner = servoCorner,
+)
+  |> translate(x = -hornOffset, z = -servoHeight - hornThickness, global = true)
+  |> appearance(color = glossBlack, roughness = gloss)
+hornBlank = cylinderBlank(dia = hornDiameter, height = hornThickness)
+  |> translate(z = -hornThickness, global = true)
+centerTool = cylinderBlank(dia = axisHoleDiameter, height = hornThickness + 2 * overshoot)
+  |> translate(z = -hornThickness - overshoot, global = true)
+boltTool = cylinderBlank(dia = hornDrill, height = hornThickness + 2 * overshoot)
+  |> translate(x = hornPitchDiameter / 2, z = -hornThickness - overshoot, global = true)
+boltTools = patternCircular3d(
+  boltTool,
+  instances = 4,
+  axis = Z,
+  center = [0, 0, 0],
+  useOriginal = true,
+)
+horn = subtract(hornBlank, tools = [centerTool, boltTools])
+  |> appearance(color = glossWhite, roughness = gloss)
+servo = [housing, horn]

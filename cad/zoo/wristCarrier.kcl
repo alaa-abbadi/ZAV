@@ -1,0 +1,47 @@
+// ZAV wrist carrier family
+// Low-profile pad and side webs connecting orthogonal servo axes.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, clearanceDiameter, navy, gloss from "chassisDatums.kcl"
+
+export fn wristCarrier(span, offset, side) {
+  wall = 3mm
+  carrierWidth = 22mm
+  faceLength = 18mm
+  corner = 2mm
+  allowance = 0.2mm
+  plate = roundedBlank(
+    width = span + faceLength,
+    depth = carrierWidth,
+    height = wall,
+    corner = corner,
+  )
+    |> translate(
+         x = span / 2,
+         y = side * carrierWidth / 2,
+         z = offset,
+         global = true,
+       )
+  lip = roundedBlank(
+    width = wall,
+    depth = carrierWidth,
+    height = abs(offset) + 8mm,
+    corner = 1.4mm,
+  )
+    |> translate(
+         x = -wall / 2 + allowance,
+         y = side * carrierWidth / 2,
+         z = offset - 4mm - allowance,
+         global = true,
+       )
+  mounting = cylinderBlank(dia = clearanceDiameter, height = wall + 2 * allowance)
+    |> translate(
+         x = span / 2,
+         y = side * 7mm,
+         z = offset - allowance,
+         global = true,
+       )
+  return subtract(union([plate, lip]), tools = mounting)
+    |> appearance(color = navy, roughness = gloss)
+}

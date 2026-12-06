@@ -1,0 +1,154 @@
+// ZAV bottom deck
+// Chassis foundation with crash bars. Motor brackets bolt to its underside;
+// insert bosses are on the top face. Crash bars touch the ground at ~43 deg lean.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import deckLength, deckWidth, deckThickness, motorWebY, postX, postY, middleZ, insertDiameter, insertDepth, graphite, navy, gloss from "chassisDatums.kcl"
+
+crashExtension = 25mm
+crashWidth = 70mm
+cornerRadius = 5mm
+crashOverlap = 5mm
+bossDiameter = 12mm
+bossFloor = 2.4mm
+cutAllowance = 0.2mm
+motorBoltX = 29.5mm
+motorBoltNear = 11mm
+motorBoltFar = 42mm
+riserHeight = middleZ
+
+plate = roundedBlank(
+  width = deckLength,
+  depth = deckWidth,
+  height = deckThickness,
+  corner = cornerRadius,
+)
+  |> translate(z = -deckThickness, global = true)
+crash = roundedBlank(
+  width = crashExtension + crashOverlap,
+  depth = crashWidth,
+  height = deckThickness,
+  corner = cornerRadius,
+)
+  |> translate(x = (deckLength + crashExtension - crashOverlap) / 2, z = -deckThickness, global = true)
+crashBars = patternCircular3d(
+  crash,
+  instances = 2,
+  axis = Z,
+  center = [0, 0, 0],
+  useOriginal = true,
+)
+base = union([plate, crashBars])
+
+nearBoss = cylinderBlank(dia = bossDiameter, height = bossFloor + cutAllowance)
+  |> translate(
+       x = motorBoltX,
+       y = motorWebY - motorBoltNear,
+       z = -cutAllowance,
+       global = true,
+     )
+farBoss = cylinderBlank(dia = bossDiameter, height = bossFloor + cutAllowance)
+  |> translate(
+       x = motorBoltX,
+       y = motorWebY - motorBoltFar,
+       z = -cutAllowance,
+       global = true,
+     )
+nearB = patternLinear3d(
+  nearBoss,
+  instances = 2,
+  axis = -X,
+  distance = 2 * motorBoltX,
+  useOriginal = true,
+)
+farB = patternLinear3d(
+  farBoss,
+  instances = 2,
+  axis = -X,
+  distance = 2 * motorBoltX,
+  useOriginal = true,
+)
+nearC = mirror3d(nearB, across = XZ)
+farC = mirror3d(farB, across = XZ)
+riser = cylinderBlank(dia = bossDiameter, height = riserHeight + cutAllowance)
+  |> translate(
+       x = postX,
+       y = postY,
+       z = -cutAllowance,
+       global = true,
+     )
+risers = patternLinear3d(
+  riser,
+  instances = 2,
+  axis = -X,
+  distance = 2 * postX,
+  useOriginal = true,
+)
+riserMirror = mirror3d(risers, across = XZ)
+reinforced = union([
+  base,
+  nearB,
+  farB,
+  nearC,
+  farC,
+  risers,
+  riserMirror
+])
+nearCut = cylinderBlank(dia = insertDiameter, height = insertDepth + cutAllowance)
+  |> translate(
+       x = motorBoltX,
+       y = motorWebY - motorBoltNear,
+       z = -insertDepth,
+       global = true,
+     )
+farCut = cylinderBlank(dia = insertDiameter, height = insertDepth + cutAllowance)
+  |> translate(
+       x = motorBoltX,
+       y = motorWebY - motorBoltFar,
+       z = -insertDepth,
+       global = true,
+     )
+nearHoles = patternLinear3d(
+  nearCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * motorBoltX,
+  useOriginal = true,
+)
+farHoles = patternLinear3d(
+  farCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * motorBoltX,
+  useOriginal = true,
+)
+nearMirror = mirror3d(nearHoles, across = XZ)
+farMirror = mirror3d(farHoles, across = XZ)
+postCut = cylinderBlank(dia = insertDiameter, height = insertDepth + cutAllowance)
+  |> translate(
+       x = postX,
+       y = postY,
+       z = riserHeight - insertDepth,
+       global = true,
+     )
+postHoles = patternLinear3d(
+  postCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * postX,
+  useOriginal = true,
+)
+postMirror = mirror3d(postHoles, across = XZ)
+bottomDeck = subtract(
+  reinforced,
+  tools = [
+    nearHoles,
+    farHoles,
+    nearMirror,
+    farMirror,
+    postHoles,
+    postMirror
+  ],
+)
+  |> appearance(color = navy, roughness = gloss)

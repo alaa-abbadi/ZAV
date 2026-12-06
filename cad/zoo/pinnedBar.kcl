@@ -1,0 +1,27 @@
+// ZAV gripper crank and linkage stock
+// Pin-center dimensions for the opposed slider-crank packaging model.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import cylinderBlank, roundedBlank from "geometry.kcl"
+import clearanceDiameter, graphite, orange from "chassisDatums.kcl"
+
+export fn pinnedBar(pitch, width, thickness, color) {
+  overlap = 0.2mm
+  stock = roundedBlank(
+    width = pitch + width,
+    depth = width,
+    height = thickness,
+    corner = width / 2 - overlap,
+  )
+  pin = cylinderBlank(dia = clearanceDiameter, height = thickness + 2 * overlap)
+    |> translate(x = pitch / 2, z = -overlap, global = true)
+  pins = patternLinear3d(
+    pin,
+    instances = 2,
+    axis = -X,
+    distance = pitch,
+    useOriginal = true,
+  )
+  return subtract(stock, tools = pins)
+    |> appearance(color = color)
+}

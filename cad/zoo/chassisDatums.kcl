@@ -1,0 +1,37 @@
+// ZAV chassis datums
+// X forward, Y wheel axle, Z up; bottom deck top at Z zero.
+// Axle sits 35 mm BELOW the bottom deck (motors hang under it) so the wheels are always the lowest point.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+export deckLength = 160mm
+export deckWidth = 100mm
+export deckThickness = 5mm
+export wheelRadius = 50mm // 100 mm wheels
+export wheelWidth = 20mm
+export motorWebY = deckWidth / 2
+export wheelInnerY = motorWebY + 3mm
+export postX = 65mm
+export postY = 35mm
+export postLength = 40mm
+export middleZ = 25mm // motors now hang below the bottom deck, so this gap is only wiring
+export topZ = middleZ + deckThickness + postLength
+export bridgeFootY = 30mm
+export bridgeFootX = 18mm
+export bridgeFootHeight = 4mm
+export pcbCenter = 13mm
+export espCenter = -19mm
+export imuCenter = -61mm
+export espRiser = 12mm
+export imuRiser = 7mm
+export pcbRiser = 7mm
+export insertDiameter = 4.2mm
+export insertDepth = 5mm
+export clearanceDiameter = 3.4mm
+export graphite = "#45484B"
+export offWhite = "#E5E2D7"
+export orange = "#FA5722"
+// Glossy palette (2026-12-06): dark blue frame, black hardware, white accents.
+export navy = "#0B1F4D"
+export glossBlack = "#0A0B0D"
+export glossWhite = "#F4F5F7"
+export gloss = 12

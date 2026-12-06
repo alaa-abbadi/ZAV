@@ -1,0 +1,8 @@
+title = "ZAV design prototype 1"
+default_file = "main.kcl"
+
+[settings.meta]
+id = "5e5edf27-1103-4eb9-8fb2-268ba89198ca"
+
+[zookeeper."zoo.dev"]
+conversation_ids = [ "d4ba36c6-96e0-4118-9fd7-da0cc8224ac7" ]

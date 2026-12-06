@@ -1,0 +1,86 @@
+// ZAV gripper chassis
+// Two guide rails, actuator strap slots and paired jaw guide openings.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import graphite, insertDiameter, insertDepth, navy, gloss from "chassisDatums.kcl"
+
+baseLength = 53mm
+baseWidth = 58mm
+baseThickness = 5mm
+railWidth = 3mm
+railHeight = 4mm
+railPosition = 14mm
+railLength = 53mm
+corner = 4mm
+cutRadius = 1.3mm
+railCorner = 1.4mm
+jawSlotWidth = 4mm
+jawSlotLength = 20mm
+jawSlotY = 17mm
+jawSlotX = 8mm
+actuatorSlotX = -17mm
+actuatorSlotY = 16mm
+bossDiameter = 11mm
+servoHornClearance = 20.7mm
+overlap = 0.2mm
+
+base = roundedBlank(
+  width = baseLength,
+  depth = baseWidth,
+  height = baseThickness,
+  corner = corner,
+)
+rail = roundedBlank(
+  width = railWidth,
+  depth = railLength,
+  height = railHeight + overlap,
+  corner = railCorner,
+)
+  |> translate(x = railPosition, z = baseThickness - overlap, global = true)
+otherRail = mirror3d(rail, across = YZ)
+endBoss = cylinderBlank(dia = bossDiameter, height = railHeight + overlap)
+  |> translate(x = -19mm, z = baseThickness - overlap, global = true)
+body = union([base, rail, otherRail, endBoss])
+jawSlot = roundedBlank(
+  width = jawSlotWidth,
+  depth = jawSlotLength,
+  height = baseThickness + 2 * overlap,
+  corner = cutRadius,
+)
+  |> translate(
+       x = jawSlotX,
+       y = jawSlotY,
+       z = -overlap,
+       global = true,
+     )
+otherJawSlot = mirror3d(jawSlot, across = XZ)
+strapSlot = roundedBlank(
+  width = 12mm,
+  depth = 4mm,
+  height = baseThickness + 2 * overlap,
+  corner = cutRadius,
+)
+  |> translate(
+       x = actuatorSlotX,
+       y = actuatorSlotY,
+       z = -overlap,
+       global = true,
+     )
+otherStrapSlot = mirror3d(strapSlot, across = XZ)
+mount = cylinderBlank(dia = insertDiameter, height = insertDepth + overlap)
+  |> translate(x = -19mm, z = baseThickness + railHeight - insertDepth, global = true)
+hornOpening = cylinderBlank(dia = servoHornClearance, height = baseThickness + railHeight + 2 * overlap)
+  |> translate(x = jawSlotX, z = -overlap, global = true)
+gripperBody = subtract(
+  body,
+  tools = [
+    hornOpening,
+    jawSlot,
+    otherJawSlot,
+    strapSlot,
+    otherStrapSlot,
+    mount
+  ],
+)
+  |> appearance(color = navy, roughness = gloss)

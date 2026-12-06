@@ -1,0 +1,82 @@
+// ZAV rolling chassis
+// Separate purchased and printed parts in their assembled positions.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import motorAxisHeight, motorMountWall from "motorInterface.kcl"
+import deckThickness, motorWebY, wheelInnerY, postX, postY, middleZ, topZ, pcbCenter, espCenter, imuCenter, pcbRiser, espRiser, imuRiser from "chassisDatums.kcl"
+import "nema17.kcl" as motor
+import motorBracket as bracket from "motorMount.kcl"
+import "wheel.kcl" as wheel
+import "tire.kcl" as tire
+import "bottomDeck.kcl" as bottomDeck
+import "middleDeck.kcl" as middleDeck
+import "topDeck.kcl" as topDeck
+import "standoff.kcl" as standoff
+import "shroud.kcl" as shroud
+import pcb, esp, imu, battery from "electronics.kcl"
+
+// Motors and brackets hang UNDER the bottom deck: axle 35 mm below deck top.
+axleZ = -deckThickness - motorAxisHeight
+mountedMotor = motor
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(y = -motorWebY + motorMountWall, z = axleZ, global = true)
+otherMotor = mirror3d(mountedMotor, across = XZ)
+mountedBracket = mirror3d(bracket, across = XY)
+  |> translate(y = -motorWebY, z = -deckThickness, global = true)
+otherBracket = mirror3d(mountedBracket, across = XZ)
+mountedWheel = wheel
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(y = -wheelInnerY, z = axleZ, global = true)
+otherWheel = mirror3d(mountedWheel, across = XZ)
+mountedTire = tire
+  |> rotate(axis = X, angle = 90deg, global = true)
+  |> translate(y = -wheelInnerY, z = axleZ, global = true)
+otherTire = mirror3d(mountedTire, across = XZ)
+mid = middleDeck
+  |> translate(z = middleZ, global = true)
+top = topDeck
+  |> translate(z = topZ, global = true)
+// Four 40 mm standoffs connect the middle and top decks.
+upperPost = standoff
+  |> translate(
+       x = postX,
+       y = postY,
+       z = middleZ + deckThickness,
+       global = true,
+     )
+upperLeft = patternLinear3d(
+  upperPost,
+  instances = 2,
+  axis = -X,
+  distance = 2 * postX,
+  useOriginal = true,
+)
+upperRight = mirror3d(upperLeft, across = XZ)
+controlBoard = pcb
+  |> translate(x = pcbCenter, z = middleZ + deckThickness + pcbRiser, global = true)
+espBoard = esp
+  |> translate(x = espCenter, z = middleZ + deckThickness + espRiser, global = true)
+imuBoard = imu
+  |> translate(x = imuCenter, z = middleZ + deckThickness + imuRiser, global = true)
+pack = battery
+  |> translate(z = topZ + deckThickness, global = true)
+export openChassis = [
+  bottomDeck,
+  mid,
+  top,
+  mountedMotor,
+  otherMotor,
+  mountedBracket,
+  otherBracket,
+  mountedWheel,
+  otherWheel,
+  mountedTire,
+  otherTire,
+  upperLeft,
+  upperRight,
+  controlBoard,
+  espBoard,
+  imuBoard,
+  pack
+]
+chassis = [openChassis, shroud]

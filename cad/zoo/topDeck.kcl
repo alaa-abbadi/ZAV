@@ -1,0 +1,128 @@
+// ZAV top deck
+// LiPo cradle, strap passthroughs and removable arm-bridge interfaces.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import deckThickness, postX, postY, clearanceDiameter, insertDiameter, insertDepth, graphite, navy, gloss from "chassisDatums.kcl"
+
+import bridgeFootY, bridgeFootX, bridgeFootHeight from "chassisDatums.kcl"
+plateWidth = 148mm
+plateDepth = 94mm
+corner = 5mm
+railWidth = 104mm
+railWall = 3mm
+railHeight = 7.5mm
+batteryWidth = 35mm
+batteryLength = 105mm
+batteryClearance = 0.8mm
+strapLength = 20mm
+strapWidth = 4mm
+strapY = 24mm
+bossDiameter = 11mm
+bossHeight = bridgeFootHeight
+overlap = 0.2mm
+
+blank = roundedBlank(
+  width = plateWidth,
+  depth = plateDepth,
+  height = deckThickness,
+  corner = corner,
+)
+rail = roundedBlank(
+  width = railWidth,
+  depth = railWall,
+  height = railHeight + overlap,
+  corner = 1.4mm,
+)
+  |> translate(y = (batteryWidth + batteryClearance + railWall) / 2, z = deckThickness - overlap, global = true)
+railOther = mirror3d(rail, across = XZ)
+endStop = roundedBlank(
+  width = railWall,
+  depth = batteryWidth,
+  height = railHeight + overlap,
+  corner = 1.4mm,
+)
+  |> translate(x = (batteryLength + batteryClearance + railWall) / 2, z = deckThickness - overlap, global = true)
+endOther = mirror3d(endStop, across = YZ)
+bridgeBoss = cylinderBlank(dia = bossDiameter, height = bossHeight + overlap)
+  |> translate(
+       x = bridgeFootX,
+       y = bridgeFootY,
+       z = deckThickness - overlap,
+       global = true,
+     )
+bridgePair = patternLinear3d(
+  bridgeBoss,
+  instances = 2,
+  axis = -X,
+  distance = 2 * bridgeFootX,
+  useOriginal = true,
+)
+bridgeOther = mirror3d(bridgePair, across = XZ)
+cradle = union([
+  blank,
+  rail,
+  railOther,
+  endStop,
+  endOther,
+  bridgePair,
+  bridgeOther
+])
+strapSlot = roundedBlank(
+  width = strapLength,
+  depth = strapWidth,
+  height = deckThickness + 2 * overlap,
+  corner = 1.8mm,
+)
+  |> translate(y = strapY, z = -overlap, global = true)
+strapOther = mirror3d(strapSlot, across = XZ)
+postCut = cylinderBlank(dia = clearanceDiameter, height = deckThickness + 2 * overlap)
+  |> translate(
+       x = postX,
+       y = postY,
+       z = -overlap,
+       global = true,
+     )
+postPair = patternLinear3d(
+  postCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * postX,
+  useOriginal = true,
+)
+postOther = mirror3d(postPair, across = XZ)
+bridgeCut = cylinderBlank(dia = insertDiameter, height = insertDepth + overlap)
+  |> translate(
+       x = bridgeFootX,
+       y = bridgeFootY,
+       z = deckThickness + bossHeight - insertDepth,
+       global = true,
+     )
+bridgeCuts = patternLinear3d(
+  bridgeCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * bridgeFootX,
+  useOriginal = true,
+)
+bridgeCutsOther = mirror3d(bridgeCuts, across = XZ)
+wireSlot = roundedBlank(
+  width = 9mm,
+  depth = 20mm,
+  height = deckThickness + 2 * overlap,
+  corner = 3mm,
+)
+  |> translate(x = 66mm, z = -overlap, global = true)
+topDeck = subtract(
+  cradle,
+  tools = [
+    strapSlot,
+    strapOther,
+    postPair,
+    postOther,
+    bridgeCuts,
+    bridgeCutsOther,
+    wireSlot
+  ],
+)
+  |> appearance(color = navy, roughness = gloss)

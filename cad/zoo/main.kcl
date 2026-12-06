@@ -1,0 +1,19 @@
+// ZAV assembly — home pose
+// Rolling chassis with the folded arm and open parallel gripper.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import "chassis.kcl" as chassis
+import "armBridge.kcl" as bridge
+import assembleArm from "armAssembly.kcl"
+import homeAngles from "armDatums.kcl"
+import topZ, deckThickness, bridgeFootHeight from "chassisDatums.kcl"
+
+bridgeBaseZ = topZ + deckThickness + bridgeFootHeight
+bridgeHeight = 28mm
+bridgeCrown = 5mm
+servoStack = 39.5mm
+mountedBridge = bridge
+  |> translate(z = bridgeBaseZ, global = true)
+arm = assembleArm(angles = homeAngles)
+  |> translate(z = bridgeBaseZ + bridgeHeight + bridgeCrown + servoStack, global = true)
+robot = [chassis, mountedBridge, arm]

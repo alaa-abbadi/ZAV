@@ -1,0 +1,81 @@
+// ZAV arm base bridge
+// Removable bridge spanning the battery pack with four M3 mounting feet.
+@settings(defaultLengthUnit = mm, kclVersion = 3.0)
+
+import roundedBlank, cylinderBlank from "geometry.kcl"
+import bridgeFootY, bridgeFootX, clearanceDiameter, graphite, navy, gloss from "chassisDatums.kcl"
+export bridgeHeight = 28mm
+export crownThickness = 5mm
+bridgeWidth = 50mm
+bridgeDepth = 70mm
+footSize = 13mm
+pillarDepth = 10mm
+crownCorner = 5mm
+footCorner = 2mm
+servoTieWidth = 4mm
+servoTieLength = 18mm
+servoTieX = 20mm
+overshoot = 0.2mm
+
+crown = roundedBlank(
+  width = bridgeWidth,
+  depth = bridgeDepth,
+  height = crownThickness,
+  corner = crownCorner,
+)
+  |> translate(z = bridgeHeight, global = true)
+side = roundedBlank(
+  width = bridgeWidth,
+  depth = pillarDepth,
+  height = bridgeHeight + overshoot,
+  corner = 3mm,
+)
+  |> translate(y = bridgeFootY - 3mm, global = true)
+sideOther = mirror3d(side, across = XZ)
+foot = roundedBlank(
+  width = footSize,
+  depth = footSize,
+  height = crownThickness,
+  corner = footCorner,
+)
+  |> translate(x = bridgeFootX, y = bridgeFootY, global = true)
+feet = patternLinear3d(
+  foot,
+  instances = 2,
+  axis = -X,
+  distance = 2 * bridgeFootX,
+  useOriginal = true,
+)
+feetOther = mirror3d(feet, across = XZ)
+bridgeBlank = union([
+  crown,
+  side,
+  sideOther,
+  feet,
+  feetOther
+])
+mountCut = cylinderBlank(dia = clearanceDiameter, height = bridgeHeight + crownThickness + 2 * overshoot)
+  |> translate(
+       x = bridgeFootX,
+       y = bridgeFootY,
+       z = -overshoot,
+       global = true,
+     )
+mounts = patternLinear3d(
+  mountCut,
+  instances = 2,
+  axis = -X,
+  distance = 2 * bridgeFootX,
+  useOriginal = true,
+)
+mountsOther = mirror3d(mounts, across = XZ)
+tieCut = roundedBlank(
+  width = servoTieWidth,
+  depth = servoTieLength,
+  height = crownThickness + 2 * overshoot,
+  corner = 1.5mm,
+)
+  |> translate(x = servoTieX, z = bridgeHeight - overshoot, global = true)
+tieOther = mirror3d(tieCut, across = YZ)
+armBridge = subtract(bridgeBlank, tools = [mounts, mountsOther, tieCut, tieOther])
+  |> appearance(color = navy, roughness = gloss)
