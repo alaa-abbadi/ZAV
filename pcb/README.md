@@ -26,7 +26,7 @@ The schematic uses **net labels instead of wires**: two pins with the same label
 - Nothing on the bottom side. Tallest top part is the TMC2209 + heatsink (< 30 mm).
 - The ESP32 sits above the H2 screw head: unplug the ESP32 before screwing that corner.
 
-## How it was routed (v0.2, by Claude, AI-assisted)
+## How it was routed (v0.2, AI-assisted)
 Routed with `scripts/route_all.sh`, a small home-made autorouter (`scripts/autoroute.py`). It works like a maze solver (A* search) on a 0.217 mm grid with two layers:
 1. **Power first, wide**: battery path 2.5 mm, +7V4 servo rail 2.5 mm, VBAT 1.5 mm, motor coils 0.8 mm. A track is narrowed only where pins are too close (VBAT_F at Q1 is 1.5 mm).
 2. **Signals** at 0.3 mm. Top layer prefers left-right runs, bottom prefers up-down, so they cross without fighting. Nets that fail get moved to the front and everything is re-routed (up to 8 passes).

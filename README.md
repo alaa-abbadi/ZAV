@@ -1,8 +1,10 @@
 # ZAV: Zero-Angle Vehicle
 
+![ZAV banner](media/renders/zav-banner.png)
+
 **A two-wheeled self-balancing robot with a robotic arm that can grab objects without falling over.**
 
-ZAV spends its whole life trying to hold its tilt at **0°**. Its 3-joint arm keeps moving the robot's weight around, so ZAV has to predict where its center of mass is going and lean against it *before* it tips.
+ZAV spends its whole life trying to hold its tilt at **0°**. Its 6-axis arm keeps moving the robot's weight around, so ZAV has to predict where its center of mass is going and lean against it *before* it tips.
 
 > 🚧 **Status: Design phase.** Follow the build in [JOURNAL.md](JOURNAL.md).
 > Built through [Hack Club Fabricate](https://fabricate.hackclub.com/).
@@ -35,13 +37,13 @@ flowchart LR
 
 | System | Parts |
 |---|---|
-| Brain | ESP32-S3 (core 1: balance loop, core 0: arm + WiFi) |
+| Brain | ESP32 (dual-core: core 1 balance loop, core 0 arm + WiFi) |
 | Sensing | MPU6050 IMU |
 | Balance drive | 2× NEMA 17 steppers + TMC2209 drivers |
-| Arm | 4× Feetech STS3215 smart servos (shoulder, elbow, wrist, gripper) |
+| Arm | 7× Feetech STS3215 smart servos (6-axis arm + gripper) |
 | Power | 3S LiPo (11.1 V), 5 V and 7.4 V regulators |
 | Electronics | Custom carrier PCB designed in KiCad |
-| Body | 3D-printed decks, motor mounts, arm links, gripper, crash bars (Onshape) |
+| Body | 3D-printed decks, motor mounts, arm links, gripper, crash bars, 100 mm wheels (Zoo Design Studio, KCL) |
 
 ---
 
@@ -63,7 +65,7 @@ flowchart LR
 ZAV/
 ├── README.md      ← you are here
 ├── JOURNAL.md     ← build log (mirrored from Fabricate)
-├── cad/           ← Onshape exports (STEP / STL)
+├── cad/           ← Zoo KCL source (cad/zoo) + STEP export (cad/exports)
 ├── pcb/           ← KiCad project files
 ├── firmware/      ← ESP32 code (PlatformIO)
 ├── tools/         ← Python plotter + arm planner

@@ -15,9 +15,9 @@ Screened the shroud alone in +Z, at 0.2 mm sampled layers and 45° threshold. Me
 
 See `MASS.md`. The chassis is laterally mirrored, but the arm's servo placements do not guarantee that its lateral CG is exactly centered. Neither model pose is trimmed exactly over the axle. Center of gravity shifts with pose, hardware and payload; these are upright, unloaded static estimates, not a stability simulation.
 
-## 2026-12-06 changes (Claude)
+## 2026-12-06 changes
 
-Backup of the previous version: `../zav-backup-before-claude-2026-12-06`.
+Backup of the previous version: `../zav-backup-2026-12-06`.
 
 - Wheels 90 → 100 mm (`wheelRadius = 50mm`).
 - Motors and brackets now hang UNDER the bottom deck (brackets mirrored). Axle is 35 mm below the deck top, so wheels are clearly the lowest point.
@@ -30,7 +30,7 @@ Backup of the previous version: `../zav-backup-before-claude-2026-12-06`.
 
 - Colours: glossy dark blue frame (decks, brackets, arm links), glossy black servos/motors/wheels/jaws, glossy white shroud and servo horns. Palette lives in chassisDatums.kcl (navy, glossBlack, glossWhite, gloss = roughness 12).
 
-## 2026-12-06 evening (Claude)
+## 2026-12-06 evening
 
 - PCB now centred over the axle (`pcbCenter = 0`). The ESP32 devkit and MPU6050 plug into the PCB; the IMU is at the board centre, directly above the axle on the centre line. Removed the separate ESP strap bridge and IMU pad from the middle deck.
 - PCB interface: 100 x 80 mm, 4x M3 at (±42, ±36), 7 mm bosses with heat-set inserts, ≤ 5 mm bottom-side parts, ≤ 30 mm top-side parts.
