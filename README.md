@@ -35,7 +35,7 @@ flowchart LR
 | Brain | ESP32 (dual-core: core 1 balance loop, core 0 arm + WiFi) |
 | Sensing | MPU6050 IMU |
 | Balance drive | 2× NEMA 17 steppers + TMC2209 drivers |
-| Arm | 7× Feetech STS3215 smart servos (6-axis arm + gripper) |
+| Arm | 7× Waveshare ST3215 (STS3215 type) smart servos (6-axis arm + gripper) |
 | Power | 3S LiPo (11.1 V), 5 V and 7.4 V regulators |
 | Electronics | Custom carrier PCB designed in KiCad |
 | Body | 3D-printed decks, motor mounts, arm links, gripper, crash bars, 100 mm wheels (Zoo Design Studio, KCL) |
@@ -63,7 +63,7 @@ ZAV/
 
 ## Built with
 
-Onshape · KiCad · PlatformIO · ESP32-S3 · Python (matplotlib, OpenCV)
+Zoo Design Studio (KCL) · KiCad · PlatformIO · ESP32 · Python (matplotlib, OpenCV)
 
 ## Author
 
@@ -98,7 +98,7 @@ Built by [Alaa Abbadi](https://github.com/alaa-abbadi).
 | 11 | 300 W 20 A CC-CV buck module (set 7.4 V, servo rail) | 1 | 17.99 | 17.99 | [Newegg](https://www.newegg.com/p/2VH-03B1-00001) |
 | 12 | MP1584EN 3 A mini buck module (set 5 V, logic rail) | 1 | 1.50 | 1.50 | [AliExpress](https://www.aliexpress.com/item/32261885063.html) |
 | 13 | XT60 inline on/off switch lead, 14 AWG | 1 | 8.99 | 8.99 | [Amazon](https://amazon.com/Antianxia-Connectors-14AWG-16in-Motorcycles-Connections/dp/B0D5D2H2P4) |
-| 14 | E-stop 22 mm NC mushroom button (kill switch) | 1 | 8.99 | 8.99 | [Amazon](https://www.amazon.com/uxcell-Mushroom-Emergency-Switch-ZB2-BE102C/dp/B0097A9MXA) |
+| 14 | Kill switch: 16 mm latching mushroom e-stop, 1NO+1NC (use NC) | 1 | 7.99 | 7.99 | [Amazon](https://www.amazon.com/Latching-Mushroom-Emergency-Button-Switch/dp/B0B33ZG1ZW) |
 | 15 | Brass heat-set inserts M3 x 4 mm (50) | 1 | 5.95 | 5.95 | [Adafruit](https://www.adafruit.com/products/4255) |
 | 16 | TPU 95A filament 1.75 mm 1 kg (tire rings) | 1 | 18.99 | 18.99 | [Elegoo](https://us.elegoo.com/products/tpu-filament-1-75mm-colored-1kg) |
 | 17 | PETG filament 1.75 mm 1 kg (body, arm, wheel rims) | 1 | 13.99 | 13.99 | [Elegoo](https://us.elegoo.com/products/petg-pro-filament-1-75mm-colored-1kg) |
@@ -135,4 +135,4 @@ Built by [Alaa Abbadi](https://github.com/alaa-abbadi).
 | 48 | Shipping: LCSC parts | 1 | 10.00 | 10.00 | LCSC |
 | 49 | Shipping: JLCPCB boards | 1 | 15.00 | 15.00 | JLCPCB |
 | 50 | Shipping: Amazon, Waveshare, Pololu, hobby stores (combined) | 1 | 40.00 | 40.00 | various |
-| | **Total incl. shipping** | | | **393.55** | |
+| | **Total incl. shipping** | | | **392.55** | |

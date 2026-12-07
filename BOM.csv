@@ -1,5 +1,5 @@
 Item,Part,Qty,Unit price USD,Total USD,Vendor,Link,Notes
-1,"ESP32 DevKit V1 30-pin WROOM-32, USB-C (2-pack, 1 spare)",1,12.99,12.99,Amazon,https://amazon.com/ESP-WROOM-32-Development-Bluetooth-Microcontroller-ESP32-DevKitC-32/dp/B0D8SXW8JP,price estimate; check pin rows are 25.4 mm apart
+1,"ESP32 DevKit V1 30-pin WROOM-32, USB-C (2-pack, 1 spare)",1,12.99,12.99,Amazon,https://amazon.com/ESP-WROOM-32-Development-Bluetooth-Microcontroller-ESP32-DevKitC-32/dp/B0D8SXW8JP,"price estimate; board must be ~28 mm wide (pin rows 25.4 mm apart, DOIT layout)"
 2,"GY-521 MPU6050 IMU (3-pack, 2 spares)",1,8.99,8.99,Amazon,https://www.amazon.com/HUAREW-MPU6050-Gyroscope-Accelerometer-Converter/dp/B0CRVR1P66,price estimate
 3,"NEMA17 stepper 17HS4401S, 40 mm, 1.5 A",2,8.10,16.20,OpenELAB,https://openelab.io/products/hanpose-nema17-42mm-12v-stepper,"7.40 EUR each, checked 12-07"
 4,BIGTREETECH TMC2209 V1.3 driver,2,6.30,12.60,3DJake,https://3djake.com/bigtreetech/stepper-motor-driver,"checked 12-07, excl. VAT"
@@ -12,7 +12,7 @@ Item,Part,Qty,Unit price USD,Total USD,Vendor,Link,Notes
 11,"300 W 20 A CC-CV buck module (set 7.4 V, servo rail)",1,17.99,17.99,Newegg,https://www.newegg.com/p/2VH-03B1-00001,checked 12-07
 12,"MP1584EN 3 A mini buck module (set 5 V, logic rail)",1,1.50,1.50,AliExpress,https://www.aliexpress.com/item/32261885063.html,price estimate
 13,"XT60 inline on/off switch lead, 14 AWG",1,8.99,8.99,Amazon,https://amazon.com/Antianxia-Connectors-14AWG-16in-Motorcycles-Connections/dp/B0D5D2H2P4,price estimate
-14,E-stop 22 mm NC mushroom button (kill switch),1,8.99,8.99,Amazon,https://www.amazon.com/uxcell-Mushroom-Emergency-Switch-ZB2-BE102C/dp/B0097A9MXA,price estimate
+14,"Kill switch: 16 mm latching mushroom e-stop, 1NO+1NC (use NC)",1,7.99,7.99,Amazon,https://www.amazon.com/Latching-Mushroom-Emergency-Button-Switch/dp/B0B33ZG1ZW,price estimate; fits 16.2 mm hole in back of shroud
 15,Brass heat-set inserts M3 x 4 mm (50),1,5.95,5.95,Adafruit,https://www.adafruit.com/products/4255,checked 12-07
 16,TPU 95A filament 1.75 mm 1 kg (tire rings),1,18.99,18.99,Elegoo,https://us.elegoo.com/products/tpu-filament-1-75mm-colored-1kg,"price estimate; only ~12 g used, a school or friend roll works too"
 17,"PETG filament 1.75 mm 1 kg (body, arm, wheel rims)",1,13.99,13.99,Elegoo,https://us.elegoo.com/products/petg-pro-filament-1-75mm-colored-1kg,checked 12-07
@@ -49,4 +49,4 @@ Item,Part,Qty,Unit price USD,Total USD,Vendor,Link,Notes
 48,Shipping: LCSC parts,1,10.00,10.00,LCSC,,estimate
 49,Shipping: JLCPCB boards,1,15.00,15.00,JLCPCB,,estimate
 50,"Shipping: Amazon, Waveshare, Pololu, hobby stores (combined)",1,40.00,40.00,various,,"estimate, depends on country"
-TOTAL,Parts + shipping,,,393.55,,,
+TOTAL,Parts + shipping,,,392.55,,,

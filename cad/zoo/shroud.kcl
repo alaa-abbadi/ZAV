@@ -2,7 +2,7 @@
 // Open-top perimeter shell with ventilation and internal snap ledges.
 @settings(defaultLengthUnit = mm, kclVersion = 3.0)
 
-import roundedBlank from "geometry.kcl"
+import roundedBlank, cylinderBlank from "geometry.kcl"
 import offWhite, middleZ, topZ, deckThickness, glossWhite, gloss from "chassisDatums.kcl"
 
 shellLength = 166mm
@@ -15,7 +15,7 @@ slotWidth = 41mm
 slotHeight = 2.8mm
 slotSpacing = 8mm
 slotRows = 5
-ventBottom = 20mm
+ventBottom = 26mm // raised so the kill button fits under the vents
 snapLength = 12mm
 snapDepth = 4.7mm
 snapHeight = 2.8mm
@@ -63,7 +63,16 @@ shaftAccess = roundedBlank(
   corner = wheelWindowRadius,
 )
   |> translate(z = -overshoot, global = true)
-vented = subtract(ring, tools = [vents, shaftAccess])
+// Kill button: 16 mm panel hole in the back wall (-X), in the gap between
+// the bottom deck and the middle deck. Head clears the floor by ~11 mm when
+// the crash bars touch at 43 deg.
+killButtonHole = 16.2mm
+killButtonZ = 13mm
+killHole = cylinderBlank(dia = killButtonHole, height = 40mm)
+  |> translate(z = -20mm, global = true)
+  |> rotate(axis = Y, angle = 90deg, global = true)
+  |> translate(x = -shellLength / 2, z = killButtonZ, global = true)
+vented = subtract(ring, tools = [vents, shaftAccess, killHole])
 snap = roundedBlank(
   width = snapLength,
   depth = snapDepth,
