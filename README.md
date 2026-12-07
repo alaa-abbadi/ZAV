@@ -51,7 +51,6 @@ flowchart LR
 ```
 ZAV/
 ├── README.md      ← you are here
-├── JOURNAL.md     ← build log (mirrored from Fabricate)
 ├── cad/           ← Zoo KCL source (cad/zoo) + STEP export (cad/exports)
 ├── pcb/           ← KiCad project files
 ├── firmware/      ← ESP32 code (PlatformIO)
