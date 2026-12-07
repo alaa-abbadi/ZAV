@@ -1,23 +1,7 @@
-** Drc report for /home/user/ZAV/pcb/scripts/../zav.kicad_pcb **
-** Created on 2026-12-06 19:05:43 **
+** Drc report for ../zav.kicad_pcb **
+** Created on 2026-12-07 15:08:03 **
 
 ** Found 74 DRC violations **
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(145.0000 mm, 118.0800 mm): Reference 'R10'
-    @(143.0800 mm, 117.4200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(145.0000 mm, 114.5800 mm): Reference 'R7'
-    @(143.0800 mm, 113.9200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(126.0000 mm, 109.5800 mm): Reference 'R8'
-    @(124.0800 mm, 108.9200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(114.0000 mm, 109.5800 mm): Reference 'R14'
-    @(112.0800 mm, 108.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(106.9850 mm, 108.1900 mm): Line on F.Silkscreen
@@ -28,196 +12,208 @@
     @(103.2750 mm, 108.2000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(143.0800 mm, 120.9200 mm): Line on F.Silkscreen
+    @(114.0000 mm, 109.5800 mm): Reference 'R14'
+    @(112.0800 mm, 108.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.0000 mm, 118.0800 mm): Reference 'R10'
+    @(143.0800 mm, 117.4200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(145.0000 mm, 121.5800 mm): Reference 'R11'
+    @(143.0800 mm, 120.9200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(143.0800 mm, 113.9200 mm): Line on F.Silkscreen
+    @(145.0000 mm, 114.5800 mm): Reference 'R7'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(126.0000 mm, 109.5800 mm): Reference 'R8'
+    @(124.0800 mm, 108.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(156.3000 mm, 121.5800 mm): Reference 'R12'
     @(155.6710 mm, 120.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
+    @(156.3000 mm, 117.9500 mm): Reference 'C4'
+    @(154.3800 mm, 117.4200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(154.3800 mm, 113.9200 mm): Line on F.Silkscreen
     @(156.3000 mm, 114.5800 mm): Reference 'R4'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(165.4500 mm, 124.0000 mm): Reference 'C7'
-    @(164.9200 mm, 125.9200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(168.4200 mm, 124.6290 mm): Line on F.Silkscreen
-    @(168.5700 mm, 123.9900 mm): Reference 'U3'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(185.0050 mm, 83.4000 mm): Reference 'C5'
     @(172.3800 mm, 83.7400 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(185.0050 mm, 107.8000 mm): Reference 'C6'
-    @(186.0000 mm, 103.7500 mm): Arc on F.Silkscreen
+    @(165.4500 mm, 124.0000 mm): Reference 'C7'
+    @(164.9200 mm, 125.9200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(156.3000 mm, 117.9500 mm): Reference 'C4'
-    @(154.3800 mm, 117.4200 mm): Line on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(185.0050 mm, 83.4000 mm): Reference 'C5'
+    @(168.5700 mm, 123.9900 mm): Reference 'U3'
+    @(168.4200 mm, 124.6290 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(186.0000 mm, 103.7500 mm): Arc on F.Silkscreen
+    @(185.0050 mm, 107.8000 mm): Reference 'C6'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(161.2800 mm, 113.0000 mm): Reference 'R1'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
+    @(152.0000 mm, 124.6000 mm): Reference 'U4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
     @(168.5700 mm, 123.9900 mm): Reference 'U3'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(152.0000 mm, 124.6000 mm): Reference 'U4'
+    @(185.0050 mm, 83.4000 mm): Reference 'C5'
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(163.2000 mm, 116.8100 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(152.4900 mm, 123.5000 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
+    Local override; Severity: warning
+    @(103.4750 mm, 113.2500 mm): Footprint J8
 [lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
     Local override; Severity: warning
-    @(165.0000 mm, 62.1250 mm): Footprint J12
+    @(110.2000 mm, 117.5000 mm): Footprint J11
 [lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
     Local override; Severity: warning
-    @(195.4750 mm, 127.7500 mm): Footprint J7
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
-    Local override; Severity: warning
-    @(141.5000 mm, 135.4750 mm): Footprint J10
+    @(195.4750 mm, 79.7500 mm): Footprint J6
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(141.1900 mm, 120.0000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(156.7500 mm, 128.5000 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the library 'Fuse'.
+    Local override; Severity: warning
+    @(166.5400 mm, 101.8000 mm): Footprint F1
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(108.0000 mm, 136.0000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(165.0000 mm, 62.1250 mm): Footprint J12
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(110.1900 mm, 111.5000 mm): Footprint R14
-[lib_footprint_issues]: The current configuration does not include the library 'LED_THT'.
-    Local override; Severity: warning
-    @(132.7250 mm, 95.0000 mm): Footprint D2
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
-    @(171.4950 mm, 93.4000 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    @(155.0500 mm, 120.0000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
     Local override; Severity: warning
-    @(167.5000 mm, 125.2500 mm): Footprint C7
+    @(141.1250 mm, 93.4750 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
+    Local override; Severity: warning
+    @(134.7300 mm, 114.3600 mm): Footprint Q2
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(141.1900 mm, 123.5000 mm): Footprint R11
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
-    @(183.7550 mm, 112.2000 mm): Footprint C6
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(152.4900 mm, 116.5000 mm): Footprint R4
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(141.1900 mm, 113.0000 mm): Footprint R6
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
-    Local override; Severity: warning
-    @(125.4950 mm, 122.0000 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
-    Local override; Severity: warning
-    @(183.7550 mm, 87.8000 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(122.1900 mm, 108.0000 mm): Footprint R9
-[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
-    Local override; Severity: warning
-    @(169.4600 mm, 113.5450 mm): Footprint Q1
-[lib_footprint_issues]: The current configuration does not include the library 'Fuse'.
-    Local override; Severity: warning
-    @(166.5400 mm, 101.8000 mm): Footprint F1
+    @(171.4950 mm, 93.4000 mm): Footprint C1
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(120.1900 mm, 100.0000 mm): Footprint R2
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
-    @(110.1900 mm, 108.0000 mm): Footprint R13
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(164.0000 mm, 127.8100 mm): Footprint R5
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(141.1900 mm, 116.5000 mm): Footprint R7
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(192.0000 mm, 136.0000 mm): Footprint H3
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(132.1900 mm, 100.0000 mm): Footprint R15
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
-    Local override; Severity: warning
-    @(103.4750 mm, 113.2500 mm): Footprint J8
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(108.0000 mm, 136.0000 mm): Footprint H4
+    @(141.1900 mm, 113.0000 mm): Footprint R6
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(122.1900 mm, 111.5000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the library 'Module'.
+    Local override; Severity: warning
+    @(171.1100 mm, 82.3400 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the library 'LED_THT'.
+    Local override; Severity: warning
+    @(122.7250 mm, 95.0000 mm): Footprint D1
 [lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
     Local override; Severity: warning
-    @(108.0000 mm, 64.0000 mm): Footprint H2
+    @(192.0000 mm, 136.0000 mm): Footprint H3
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
-    @(156.7500 mm, 128.5000 mm): Footprint C8
+    @(125.4950 mm, 122.0000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(164.0000 mm, 127.8100 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
+    Local override; Severity: warning
+    @(152.0000 mm, 127.0000 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(132.1900 mm, 100.0000 mm): Footprint R15
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
-    @(110.2449 mm, 99.0000 mm): Footprint C3
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinSocket_2.54mm'.
+    @(167.5000 mm, 125.2500 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
     Local override; Severity: warning
-    @(141.1250 mm, 93.4750 mm): Footprint J5
+    @(141.5000 mm, 135.4750 mm): Footprint J10
+[lib_footprint_issues]: The current configuration does not include the library 'LED_THT'.
+    Local override; Severity: warning
+    @(132.7250 mm, 95.0000 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
+    Local override; Severity: warning
+    @(195.4750 mm, 127.7500 mm): Footprint J7
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(110.1900 mm, 108.0000 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
+    Local override; Severity: warning
+    @(104.0000 mm, 105.8000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the library 'Module'.
+    Local override; Severity: warning
+    @(171.1100 mm, 130.3400 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
+    Local override; Severity: warning
+    @(153.0000 mm, 135.4750 mm): Footprint J9
+[lib_footprint_issues]: The current configuration does not include the library 'Connector_AMASS'.
+    Local override; Severity: warning
+    @(183.8500 mm, 96.4000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
+    Local override; Severity: warning
+    @(102.7500 mm, 122.2500 mm): Footprint SW1
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(192.0000 mm, 64.0000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
+    Local override; Severity: warning
+    @(141.1900 mm, 116.5000 mm): Footprint R7
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
     @(152.4900 mm, 113.0000 mm): Footprint R3
 [lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
-    @(152.4900 mm, 123.5000 mm): Footprint R12
+    @(122.1900 mm, 108.0000 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(183.7550 mm, 87.8000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(108.0000 mm, 64.0000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
+    Local override; Severity: warning
+    @(110.2449 mm, 99.0000 mm): Footprint C3
 [lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
     Local override; Severity: warning
     @(112.7500 mm, 122.2500 mm): Footprint SW2
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
-    Local override; Severity: warning
-    @(163.2000 mm, 116.8100 mm): Footprint R1
-[lib_footprint_issues]: The current configuration does not include the library 'Button_Switch_THT'.
-    Local override; Severity: warning
-    @(102.7500 mm, 122.2500 mm): Footprint SW1
-[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
-    Local override; Severity: warning
-    @(134.7300 mm, 114.3600 mm): Footprint Q2
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
-    Local override; Severity: warning
-    @(110.2000 mm, 117.5000 mm): Footprint J11
-[lib_footprint_issues]: The current configuration does not include the library 'Module'.
-    Local override; Severity: warning
-    @(171.1100 mm, 82.3400 mm): Footprint U2
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(192.0000 mm, 64.0000 mm): Footprint H1
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
-    Local override; Severity: warning
-    @(195.4750 mm, 79.7500 mm): Footprint J6
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_AMASS'.
-    Local override; Severity: warning
-    @(183.8500 mm, 96.4000 mm): Footprint J1
 [lib_footprint_issues]: The current configuration does not include the library 'TerminalBlock_Phoenix'.
     Local override; Severity: warning
     @(133.6200 mm, 133.6950 mm): Footprint J3
-[lib_footprint_issues]: The current configuration does not include the library 'Module'.
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_THT'.
     Local override; Severity: warning
-    @(171.1100 mm, 130.3400 mm): Footprint U3
-[lib_footprint_issues]: The current configuration does not include the library 'LED_THT'.
+    @(152.4900 mm, 116.5000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library 'Package_TO_SOT_THT'.
     Local override; Severity: warning
-    @(122.7250 mm, 95.0000 mm): Footprint D1
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_PinHeader_2.54mm'.
-    Local override; Severity: warning
-    @(104.0000 mm, 105.8000 mm): Footprint J4
+    @(169.4600 mm, 113.5450 mm): Footprint Q1
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_THT'.
     Local override; Severity: warning
-    @(155.0500 mm, 120.0000 mm): Footprint C4
-[lib_footprint_issues]: The current configuration does not include the library 'Package_SO'.
-    Local override; Severity: warning
-    @(152.0000 mm, 127.0000 mm): Footprint U4
-[lib_footprint_issues]: The current configuration does not include the library 'Connector_JST'.
-    Local override; Severity: warning
-    @(153.0000 mm, 135.4750 mm): Footprint J9
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(102.0000 mm, 60.0000 mm): Line on Edge.Cuts
-    @(165.0000 mm, 59.7950 mm): Reference 'J12'
+    @(183.7550 mm, 112.2000 mm): Footprint C6
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(100.0000 mm, 138.0000 mm): Line on Edge.Cuts
@@ -225,11 +221,7 @@
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(102.0000 mm, 60.0000 mm): Line on Edge.Cuts
-    @(108.0000 mm, 59.8000 mm): Reference 'H2'
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(102.0000 mm, 60.0000 mm): Line on Edge.Cuts
-    @(192.0000 mm, 59.8000 mm): Reference 'H1'
+    @(165.0000 mm, 59.7950 mm): Reference 'J12'
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(200.0000 mm, 62.0000 mm): Line on Edge.Cuts
@@ -240,6 +232,14 @@
     @(200.3100 mm, 107.8600 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
+    @(102.0000 mm, 60.0000 mm): Line on Edge.Cuts
+    @(192.0000 mm, 59.8000 mm): Reference 'H1'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(102.0000 mm, 60.0000 mm): Line on Edge.Cuts
+    @(108.0000 mm, 59.8000 mm): Reference 'H2'
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
     @(198.0000 mm, 140.0000 mm): Line on Edge.Cuts
     @(126.0000 mm, 139.9550 mm): Reference 'J3'
 [courtyards_overlap]: Courtyards overlap
@@ -247,395 +247,7 @@
     @(131.5000 mm, 76.0000 mm): Footprint U1
     @(108.0000 mm, 64.0000 mm): Footprint H2
 
-** Found 97 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(166.5400 mm, 101.8000 mm): PTH pad 1 [VBAT_RAW] of F1
-    @(166.5400 mm, 105.2000 mm): PTH pad 1 [VBAT_RAW] of F1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(166.5400 mm, 105.2000 mm): PTH pad 1 [VBAT_RAW] of F1
-    @(183.8500 mm, 103.6000 mm): PTH pad 2 [VBAT_RAW] of J1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(176.4600 mm, 105.2000 mm): PTH pad 2 [VBAT_F] of F1
-    @(176.4600 mm, 101.8000 mm): PTH pad 2 [VBAT_F] of F1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(172.0000 mm, 113.5450 mm): PTH pad 2 [VBAT_F] of Q1
-    @(176.4600 mm, 105.2000 mm): PTH pad 2 [VBAT_F] of F1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(163.2000 mm, 116.8100 mm): PTH pad 1 [Q1_G] of R1
-    @(169.4600 mm, 113.5450 mm): PTH pad 1 [Q1_G] of Q1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(171.1100 mm, 117.6400 mm): PTH pad 16 [VBAT] of U3
-    @(174.5400 mm, 113.5450 mm): PTH pad 3 [VBAT] of Q1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(174.5400 mm, 113.5450 mm): PTH pad 3 [VBAT] of Q1
-    @(183.7550 mm, 112.2000 mm): PTH pad 1 [VBAT] of C6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(183.7550 mm, 87.8000 mm): PTH pad 1 [VBAT] of C5
-    @(171.4950 mm, 93.4000 mm): PTH pad 1 [VBAT] of C1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(171.1100 mm, 117.6400 mm): PTH pad 16 [VBAT] of U3
-    @(152.4900 mm, 113.0000 mm): PTH pad 1 [VBAT] of R3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(174.5400 mm, 113.5450 mm): PTH pad 3 [VBAT] of Q1
-    @(171.4950 mm, 93.4000 mm): PTH pad 1 [VBAT] of C1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(183.7550 mm, 87.8000 mm): PTH pad 1 [VBAT] of C5
-    @(171.1100 mm, 69.6400 mm): PTH pad 16 [VBAT] of U2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(133.6200 mm, 133.6950 mm): PTH pad 1 [VBAT] of J3
-    @(152.4900 mm, 113.0000 mm): PTH pad 1 [VBAT] of R3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(104.0000 mm, 105.8000 mm): PTH pad 1 [VBAT] of J4
-    @(133.6200 mm, 133.6950 mm): PTH pad 1 [VBAT] of J3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(144.0000 mm, 135.4750 mm): PTH pad 2 [+7V4] of J10
-    @(155.5000 mm, 135.4750 mm): PTH pad 2 [+7V4] of J9
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(125.4950 mm, 122.0000 mm): PTH pad 1 [+7V4] of C2
-    @(118.3800 mm, 133.6950 mm): PTH pad 4 [+7V4] of J3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(125.4950 mm, 122.0000 mm): PTH pad 1 [+7V4] of C2
-    @(144.0000 mm, 135.4750 mm): PTH pad 2 [+7V4] of J10
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(104.0000 mm, 98.1800 mm): PTH pad 4 [+5V] of J4
-    @(110.2449 mm, 99.0000 mm): PTH pad 1 [+5V] of C3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(110.2449 mm, 99.0000 mm): PTH pad 1 [+5V] of C3
-    @(120.1900 mm, 100.0000 mm): PTH pad 1 [+5V] of R2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(120.1900 mm, 100.0000 mm): PTH pad 1 [+5V] of R2
-    @(141.1250 mm, 93.4750 mm): PTH pad 1 [+5V] of J5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(113.7200 mm, 63.3000 mm): PTH pad 15 [+5V] of U1
-    @(110.2449 mm, 99.0000 mm): PTH pad 1 [+5V] of C3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(141.1250 mm, 93.4750 mm): PTH pad 1 [+5V] of J5
-    @(165.0000 mm, 62.1250 mm): PTH pad 1 [+5V] of J12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(125.2650 mm, 95.0000 mm): PTH pad 2 [LED_PWR] of D1
-    @(127.8100 mm, 100.0000 mm): PTH pad 2 [LED_PWR] of R2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(152.4900 mm, 116.5000 mm): PTH pad 1 [VBAT_SENSE] of R4
-    @(155.0500 mm, 120.0000 mm): PTH pad 1 [VBAT_SENSE] of C4
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(160.1100 mm, 113.0000 mm): PTH pad 2 [VBAT_SENSE] of R3
-    @(152.4900 mm, 116.5000 mm): PTH pad 1 [VBAT_SENSE] of R4
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(160.1100 mm, 113.0000 mm): PTH pad 2 [VBAT_SENSE] of R3
-    @(141.6600 mm, 63.3000 mm): PTH pad 4 [VBAT_SENSE] of U1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(132.1900 mm, 100.0000 mm): PTH pad 1 [LED_STAT_IO] of R15
-    @(149.2800 mm, 88.7000 mm): PTH pad 16 [LED_STAT_IO] of U1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(109.2500 mm, 126.7500 mm): PTH pad 2 [BTN1] of SW1
-    @(109.2500 mm, 122.2500 mm): PTH pad 1 [BTN1] of SW1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(102.7500 mm, 122.2500 mm): PTH pad 1 [BTN1] of SW1
-    @(102.7500 mm, 126.7500 mm): PTH pad 2 [BTN1] of SW1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(102.7500 mm, 122.2500 mm): PTH pad 1 [BTN1] of SW1
-    @(109.2500 mm, 122.2500 mm): PTH pad 1 [BTN1] of SW1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(117.8100 mm, 108.0000 mm): PTH pad 2 [BTN1] of R13
-    @(109.2500 mm, 122.2500 mm): PTH pad 1 [BTN1] of SW1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(117.8100 mm, 108.0000 mm): PTH pad 2 [BTN1] of R13
-    @(146.7400 mm, 63.3000 mm): PTH pad 2 [BTN1] of U1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(146.2050 mm, 93.4750 mm): PTH pad 3 [SCL] of J5
-    @(146.7400 mm, 88.7000 mm): PTH pad 17 [SCL] of U1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(115.2800 mm, 117.5000 mm): PTH pad 3 [SCL] of J11
-    @(146.2050 mm, 93.4750 mm): PTH pad 3 [SCL] of J5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(119.2500 mm, 122.2500 mm): PTH pad 1 [BTN2] of SW2
-    @(119.2500 mm, 126.7500 mm): PTH pad 2 [BTN2] of SW2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(112.7500 mm, 122.2500 mm): PTH pad 1 [BTN2] of SW2
-    @(112.7500 mm, 126.7500 mm): PTH pad 2 [BTN2] of SW2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(112.7500 mm, 122.2500 mm): PTH pad 1 [BTN2] of SW2
-    @(119.2500 mm, 122.2500 mm): PTH pad 1 [BTN2] of SW2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(117.8100 mm, 111.5000 mm): PTH pad 2 [BTN2] of R14
-    @(119.2500 mm, 122.2500 mm): PTH pad 1 [BTN2] of SW2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(144.2000 mm, 63.3000 mm): PTH pad 3 [BTN2] of U1
-    @(117.8100 mm, 111.5000 mm): PTH pad 2 [BTN2] of R14
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(137.2700 mm, 114.3600 mm): PTH pad 3 [KILL] of Q2
-    @(129.8100 mm, 108.0000 mm): PTH pad 2 [KILL] of R9
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(129.8100 mm, 108.0000 mm): PTH pad 2 [KILL] of R9
-    @(103.4750 mm, 113.2500 mm): PTH pad 1 [KILL] of J8
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(139.1200 mm, 63.3000 mm): PTH pad 5 [KILL] of U1
-    @(129.8100 mm, 108.0000 mm): PTH pad 2 [KILL] of R9
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(148.7450 mm, 93.4750 mm): PTH pad 4 [SDA] of J5
-    @(139.1200 mm, 88.7000 mm): PTH pad 20 [SDA] of U1
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(139.1200 mm, 88.7000 mm): PTH pad 20 [SDA] of U1
-    @(117.8200 mm, 117.5000 mm): PTH pad 4 [SDA] of J11
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(136.5800 mm, 63.3000 mm): PTH pad 6 [IO32] of U1
-    @(165.0000 mm, 69.7450 mm): PTH pad 4 [IO32] of J12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(178.7300 mm, 130.3400 mm): PTH pad 4 [TMC_UART] of U3
-    @(181.2700 mm, 130.3400 mm): PTH pad 5 [TMC_UART] of U3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(181.2700 mm, 82.3400 mm): PTH pad 5 [TMC_UART] of U2
-    @(178.7300 mm, 82.3400 mm): PTH pad 4 [TMC_UART] of U2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(164.0000 mm, 120.1900 mm): PTH pad 2 [TMC_UART] of R5
-    @(178.7300 mm, 130.3400 mm): PTH pad 4 [TMC_UART] of U3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(164.0000 mm, 120.1900 mm): PTH pad 2 [TMC_UART] of R5
-    @(178.7300 mm, 82.3400 mm): PTH pad 4 [TMC_UART] of U2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(136.5800 mm, 88.7000 mm): PTH pad 21 [TMC_UART] of U1
-    @(164.0000 mm, 120.1900 mm): PTH pad 2 [TMC_UART] of R5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(134.0400 mm, 63.3000 mm): PTH pad 7 [DIR_R] of U1
-    @(188.8900 mm, 130.3400 mm): PTH pad 8 [DIR_R] of U3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(134.0400 mm, 88.7000 mm): PTH pad 22 [TMC_TX] of U1
-    @(164.0000 mm, 127.8100 mm): PTH pad 1 [TMC_TX] of R5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(131.5000 mm, 63.3000 mm): PTH pad 8 [STEP_R] of U1
-    @(186.3500 mm, 130.3400 mm): PTH pad 7 [STEP_R] of U3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(131.5000 mm, 88.7000 mm): PTH pad 23 [IO5] of U1
-    @(165.0000 mm, 72.2850 mm): PTH pad 5 [IO5] of J12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(128.9600 mm, 63.3000 mm): PTH pad 9 [STEP_L] of U1
-    @(186.3500 mm, 82.3400 mm): PTH pad 7 [STEP_L] of U2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(128.9600 mm, 88.7000 mm): PTH pad 24 [SERVO_TX] of U1
-    @(153.7000 mm, 127.9750 mm): Pad 5 [SERVO_TX] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(126.4200 mm, 63.3000 mm): PTH pad 10 [DIR_L] of U1
-    @(188.8900 mm, 82.3400 mm): PTH pad 8 [DIR_L] of U2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(153.7000 mm, 127.3250 mm): Pad 6 [SERVO_RX] of U4 on F.Cu
-    @(160.1100 mm, 123.5000 mm): PTH pad 2 [SERVO_RX] of R12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(126.4200 mm, 88.7000 mm): PTH pad 25 [SERVO_RX] of U1
-    @(153.7000 mm, 127.3250 mm): Pad 6 [SERVO_RX] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(123.8800 mm, 63.3000 mm): PTH pad 11 [IMU_INT] of U1
-    @(158.9050 mm, 93.4750 mm): PTH pad 8 [IMU_INT] of J5
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(150.3000 mm, 126.0250 mm): Pad 1 [SERVO_DIR] of U4 on F.Cu
-    @(153.7000 mm, 126.6750 mm): Pad 7 [SERVO_DIR] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(123.8800 mm, 88.7000 mm): PTH pad 26 [SERVO_DIR] of U1
-    @(150.3000 mm, 126.0250 mm): Pad 1 [SERVO_DIR] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(121.3400 mm, 63.3000 mm): PTH pad 12 [IO12] of U1
-    @(165.0000 mm, 77.3650 mm): PTH pad 7 [IO12] of J12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(118.8000 mm, 63.3000 mm): PTH pad 13 [MOTOR_EN_CMD] of U1
-    @(141.1900 mm, 116.5000 mm): PTH pad 1 [MOTOR_EN_CMD] of R7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(118.8000 mm, 88.7000 mm): PTH pad 28 [IO15] of U1
-    @(165.0000 mm, 74.8250 mm): PTH pad 6 [IO15] of J12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(152.4900 mm, 123.5000 mm): PTH pad 1 [+3V3] of R12
-    @(153.7000 mm, 126.0250 mm): Pad 8 [+3V3] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(110.1900 mm, 108.0000 mm): PTH pad 1 [+3V3] of R13
-    @(110.1900 mm, 111.5000 mm): PTH pad 1 [+3V3] of R14
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(153.7000 mm, 126.0250 mm): Pad 8 [+3V3] of U4 on F.Cu
-    @(156.7500 mm, 128.5000 mm): PTH pad 1 [+3V3] of C8
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(110.1900 mm, 111.5000 mm): PTH pad 1 [+3V3] of R14
-    @(110.2000 mm, 117.5000 mm): PTH pad 1 [+3V3] of J11
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(167.5000 mm, 125.2500 mm): PTH pad 1 [+3V3] of C7
-    @(173.6500 mm, 130.3400 mm): PTH pad 2 [+3V3] of U3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(141.1900 mm, 113.0000 mm): PTH pad 1 [+3V3] of R6
-    @(141.1900 mm, 123.5000 mm): PTH pad 1 [+3V3] of R11
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(156.7500 mm, 128.5000 mm): PTH pad 1 [+3V3] of C8
-    @(167.5000 mm, 125.2500 mm): PTH pad 1 [+3V3] of C7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(141.1900 mm, 123.5000 mm): PTH pad 1 [+3V3] of R11
-    @(152.4900 mm, 123.5000 mm): PTH pad 1 [+3V3] of R12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(122.1900 mm, 108.0000 mm): PTH pad 1 [+3V3] of R9
-    @(110.1900 mm, 108.0000 mm): PTH pad 1 [+3V3] of R13
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(173.6500 mm, 130.3400 mm): PTH pad 2 [+3V3] of U3
-    @(186.3500 mm, 117.6400 mm): PTH pad 10 [+3V3] of U3
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(113.7200 mm, 88.7000 mm): PTH pad 30 [+3V3] of U1
-    @(110.1900 mm, 108.0000 mm): PTH pad 1 [+3V3] of R13
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(122.1900 mm, 108.0000 mm): PTH pad 1 [+3V3] of R9
-    @(141.1900 mm, 113.0000 mm): PTH pad 1 [+3V3] of R6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(186.3500 mm, 69.6400 mm): PTH pad 10 [+3V3] of U2
-    @(165.0000 mm, 64.6650 mm): PTH pad 2 [+3V3] of J12
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(186.3500 mm, 117.6400 mm): PTH pad 10 [+3V3] of U3
-    @(186.3500 mm, 69.6400 mm): PTH pad 10 [+3V3] of U2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(148.8100 mm, 113.0000 mm): PTH pad 2 [MOTOR_EN_N] of R6
-    @(134.7300 mm, 114.3600 mm): PTH pad 1 [MOTOR_EN_N] of Q2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(171.1100 mm, 130.3400 mm): PTH pad 1 [MOTOR_EN_N] of U3
-    @(148.8100 mm, 113.0000 mm): PTH pad 2 [MOTOR_EN_N] of R6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(171.1100 mm, 82.3400 mm): PTH pad 1 [MOTOR_EN_N] of U2
-    @(148.8100 mm, 113.0000 mm): PTH pad 2 [MOTOR_EN_N] of R6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(183.8100 mm, 69.6400 mm): PTH pad 11 [ML_1B] of U2
-    @(195.4750 mm, 72.2500 mm): PTH pad 4 [ML_1B] of J6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(181.2700 mm, 69.6400 mm): PTH pad 12 [ML_1A] of U2
-    @(195.4750 mm, 74.7500 mm): PTH pad 3 [ML_1A] of J6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(178.7300 mm, 69.6400 mm): PTH pad 13 [ML_2A] of U2
-    @(195.4750 mm, 77.2500 mm): PTH pad 2 [ML_2A] of J6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(176.1900 mm, 69.6400 mm): PTH pad 14 [ML_2B] of U2
-    @(195.4750 mm, 79.7500 mm): PTH pad 1 [ML_2B] of J6
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(183.8100 mm, 117.6400 mm): PTH pad 11 [MR_1B] of U3
-    @(195.4750 mm, 120.2500 mm): PTH pad 4 [MR_1B] of J7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(181.2700 mm, 117.6400 mm): PTH pad 12 [MR_1A] of U3
-    @(195.4750 mm, 122.7500 mm): PTH pad 3 [MR_1A] of J7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(178.7300 mm, 117.6400 mm): PTH pad 13 [MR_2A] of U3
-    @(195.4750 mm, 125.2500 mm): PTH pad 2 [MR_2A] of J7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(176.1900 mm, 117.6400 mm): PTH pad 14 [MR_2B] of U3
-    @(195.4750 mm, 127.7500 mm): PTH pad 1 [MR_2B] of J7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(136.0000 mm, 114.3600 mm): PTH pad 2 [Q2_G] of Q2
-    @(148.8100 mm, 116.5000 mm): PTH pad 2 [Q2_G] of R7
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(122.1900 mm, 111.5000 mm): PTH pad 1 [Q2_G] of R8
-    @(136.0000 mm, 114.3600 mm): PTH pad 2 [Q2_G] of Q2
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(148.8100 mm, 120.0000 mm): PTH pad 2 [SERVO_BUS] of R10
-    @(148.8100 mm, 123.5000 mm): PTH pad 2 [SERVO_BUS] of R11
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(150.3000 mm, 126.6750 mm): Pad 2 [SERVO_BUS] of U4 on F.Cu
-    @(148.8100 mm, 123.5000 mm): PTH pad 2 [SERVO_BUS] of R11
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(150.3000 mm, 126.6750 mm): Pad 2 [SERVO_BUS] of U4 on F.Cu
-    @(146.5000 mm, 135.4750 mm): PTH pad 3 [SERVO_BUS] of J10
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(146.5000 mm, 135.4750 mm): PTH pad 3 [SERVO_BUS] of J10
-    @(158.0000 mm, 135.4750 mm): PTH pad 3 [SERVO_BUS] of J9
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(141.1900 mm, 120.0000 mm): PTH pad 1 [SERVO_TXB] of R10
-    @(150.3000 mm, 127.3250 mm): Pad 3 [SERVO_TXB] of U4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(135.2650 mm, 95.0000 mm): PTH pad 2 [LED_STAT] of D2
-    @(139.8100 mm, 100.0000 mm): PTH pad 2 [LED_STAT] of R15
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
