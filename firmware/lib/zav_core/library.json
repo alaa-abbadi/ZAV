@@ -1,0 +1,7 @@
+{
+  "name": "zav_core",
+  "version": "1.0.0",
+  "description": "ZAV hardware-free core: filters, PID, balance controller, arm kinematics, centre-of-mass model, servo protocol. Builds on the ESP32 and on a PC for unit tests.",
+  "frameworks": "*",
+  "platforms": "*"
+}

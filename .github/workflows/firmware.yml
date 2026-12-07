@@ -1,0 +1,60 @@
+name: firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Unit tests (PC)
+        run: |
+          set -o pipefail
+          pio test -e native 2>&1 | tee test.log
+      - name: Build ESP32 firmware
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          pio run -e esp32dev 2>&1 | tee build.log
+      - name: Show errors
+        if: failure()
+        run: |
+          for f in test.log build.log; do
+            [ -f "$f" ] || continue
+            grep -E "error|Error|FAIL|undefined reference" "$f" | grep -v "^Compiling" | sort -u | head -40 | while IFS= read -r line; do
+              echo "::error title=$f::$line"
+            done
+            echo "### $f (last 80 lines)" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -80 "$f" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Firmware size and warnings in our code
+        if: success()
+        run: |
+          grep -E "RAM:|Flash:" build.log | sed 's/^/::notice title=size::/'
+          grep -E "^(src|lib/zav_core|include)/.*warning:" build.log | sort -u | head -40 | sed 's/^/::warning title=warning::/' || true
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zav-firmware
+          path: firmware/.pio/build/esp32dev/firmware.bin
