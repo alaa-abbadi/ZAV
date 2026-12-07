@@ -7,7 +7,7 @@
 
 | # | Part | Qty | Est. each | Est. total | System | Verified? |
 |---|------|-----|-----------|-----------|--------|-----------|
-| 1 | **ESP32 DevKit V1 (DOIT), 30-pin, ESP32-WROOM-32** (already own 3; buy only if mine don't match, ~$5–8). Not an S3: its pins don't fit this PCB | 1 | 0 | 0 | Control | ☐ check pin count + row spacing |
+| 1 | **ESP32 DevKit V1 (DOIT), 30-pin, ESP32-WROOM-32, USB-C if offered** (buy new, get 2 so one is a spare). Not an S3: its pins don't fit this PCB. Check the listing's drawing: pin rows 25.4 mm apart | 2 | 6 | 12 | Control | ☐ |
 | 2 | MPU6050 (GY-521) | 1 | 4 | 4 | Sensing | ☐ |
 | 3 | NEMA17 stepper (~40 mm, 1.5–2 A) | 2 | 15 | 30 | Drive | ☐ |
 | 4 | TMC2209 StepStick module (UART capable, e.g. BTT v1.3) | 2 | 7 | 14 | Drive | ☐ |
@@ -29,7 +29,7 @@
 | 20 | Wires (14 AWG silicone for power), heat shrink | 1 | 8 | 8 | All | ☐ |
 | 21 | USB bus-servo adapter (optional, to set servo IDs from a laptop) | 1 | 10 | 10 | Arm | ☐ |
 | 22 | PS4 or Xbox Bluetooth controller (optional, pairs with plain ESP32 via Bluepad32; phone WiFi joystick works without it) | 1 | 0 | 0 | Control | ☐ own one? |
-| | **Estimated total** | | | **≈ $400** | | |
+| | **Estimated total** | | | **≈ $412** | | |
 
 Target budget from plan: $250–450, fully grant-funded. The 3 extra servos (+$60) are most of the increase; the ESP32 is now free.
 
@@ -84,5 +84,4 @@ Target budget from plan: $250–450, fully grant-funded. The 3 extra servos (+$6
 - **Fuse 15 A** sits above the ~10 A peak but well below what wires and the XT60 can carry.
 
 ## Already own (don't buy)
-- 3× plain ESP32 dev boards
 - _laptop, soldering iron?, multimeter? fill in_
