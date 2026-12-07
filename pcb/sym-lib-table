@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "zav")(type "KiCad")(uri "${KIPRJMOD}/zav.kicad_sym")(options "")(descr "ZAV generated symbols"))
+)
