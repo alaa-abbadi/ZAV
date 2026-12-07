@@ -1,6 +1,7 @@
 # Bill of Materials (v2, 6-axis arm)
 
 > ⚠️ **All prices are rough guesses (USD) and NOT verified.** Check AliExpress / Amazon / LCSC before submitting to Fabricate. Shipping to Jordan/KSA not included. Scraps→USD rate not confirmed.
+> Spreadsheet version: `BOM.csv` (same items, opens in Excel/Sheets).
 > Changed 2026-12-06: arm is now 6 joints + gripper = **7 STS3215 servos**, plain ESP32 that I already own, carrier PCB designed now (see `pcb/`).
 
 ## Main parts
