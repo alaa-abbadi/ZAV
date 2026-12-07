@@ -2,14 +2,9 @@
 
 ![ZAV banner](media/renders/zav-banner.png)
 
-**A two-wheeled self-balancing robot with a robotic arm that can grab objects without falling over.**
-
+its basically a 2-wheeled self-balancing robotic, it has a 6-axis arm plus a gripper on top, has 7 servos
 ZAV spends its whole life trying to hold its tilt at **0°**. Its 6-axis arm keeps moving the robot's weight around, so ZAV has to predict where its center of mass is going and lean against it *before* it tips.
 
-> 🚧 **Status: Design phase.** Follow the build in [JOURNAL.md](JOURNAL.md).
-> Built through [Hack Club Fabricate](https://fabricate.hackclub.com/).
-
----
 
 ## How it works
 
@@ -26,10 +21,10 @@ flowchart LR
     COM -- lean back early --> ANGLE
 ```
 
-1. **Sense:** an IMU measures tilt. A complementary filter blends the gyroscope (fast but drifts) with the accelerometer (stable but noisy) into one clean angle.
-2. **Balance:** two stacked PID loops run 500 times a second. The outer loop turns "go this fast" into "lean this much", and the inner loop drives the wheels to hold that lean.
-3. **Reach:** inverse kinematics turns a gripper target (x, y) into shoulder, elbow and wrist angles.
-4. **Predict:** from the arm's *commanded* angles, ZAV estimates where its center of mass will move and leans back before the arm moves. This is called feedforward.
+1. for senses:  an IMU measures tilt. A complementary filter blends the gyroscope (fast but drifts) with the accelerometer (stable but noisy) into one clean angle.
+2. for balance :  two stacked PID loops run 500 times a second. The outer loop turns "go this fast" into "lean this much", and the inner loop drives the wheels to hold that lean.
+3.for reach : inverse kinematics turns a gripper target (x, y) into shoulder, elbow and wrist angles.
+4. predicting, ( interpreting actual human instinct behavior ) from the arm's *commanded* angles, ZAV estimates where its center of mass will move and leans back before the arm moves. This is called feedforward.
 
 ---
 
@@ -47,15 +42,7 @@ flowchart LR
 
 ---
 
-## Roadmap
 
-- [ ] **Phase 1: Bench test.** IMU reads tilt, steppers spin, servo moves
-- [ ] **Phase 2: Balancing bot.** Balances for 60 s with a dummy weight on top
-- [ ] **Phase 3: Custom PCB.** Robot runs on the PCB with no breadboard
-- [ ] **Phase 4: Arm alone.** Gripper touches 5 marked points
-- [ ] **Phase 5: Arm mounted.** Balances with the arm in 3 fixed poses
-- [ ] **Phase 6: Feedforward.** Arm moves while balancing (OFF vs ON comparison)
-- [ ] **Phase 7: Drive and grab.** Drives to an object and picks it up
 
 ---
 
