@@ -2,7 +2,7 @@
 
 **Status: DRAFT v0.2 (2026-12-07). Routed, DRC clean for copper. Not checked against real parts yet. Do not order until the checklist below is done.**
 
-![routed board](../docs/images/pcb-v1-routed.png)
+![routed board](../media/screenshots/pcb-v1-routed.png)
 
 Red = top copper, blue = bottom copper, both sides are mostly GND pour.
 
