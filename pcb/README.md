@@ -1,8 +1,10 @@
 # pcb/ — ZAV carrier board v1 (KiCad)
 
-**Status: DRAFT v0.1 (2026-12-06). Schematic done, parts placed, GND pours done. NOT routed yet. Do not order.**
+**Status: DRAFT v0.2 (2026-12-07). Routed, DRC clean for copper. Not checked against real parts yet. Do not order until the checklist below is done.**
 
-![placement](../docs/images/pcb-v1-placement.png)
+![routed board](../docs/images/pcb-v1-routed.png)
+
+Red = top copper, blue = bottom copper, both sides are mostly GND pour.
 
 ## Files
 | File | What |
@@ -24,11 +26,21 @@ The schematic uses **net labels instead of wires**: two pins with the same label
 - Nothing on the bottom side. Tallest top part is the TMC2209 + heatsink (< 30 mm).
 - The ESP32 sits above the H2 screw head: unplug the ESP32 before screwing that corner.
 
-## Next step: routing
-1. Open `zav.kicad_pcb` in KiCad. You'll see thin "ratsnest" lines = connections still to draw.
-2. Route by hand (good practice) or install the **Freerouting** plugin from the KiCad Plugin Manager and autoroute, then fix by hand.
-3. Use the net classes already set: `BigPower` 2.5 mm (battery, 7.4 V), `Power` 1.0 mm (VBAT, GND, 5 V, motor coils), Default 0.3 mm.
-4. Re-fill zones (B), run DRC, then export Gerbers to `gerbers/`.
+## How it was routed (v0.2, by Claude, AI-assisted)
+Routed with `scripts/route_all.sh`, a small home-made autorouter (`scripts/autoroute.py`). It works like a maze solver (A* search) on a 0.217 mm grid with two layers:
+1. **Power first, wide**: battery path 2.5 mm, +7V4 servo rail 2.5 mm, VBAT 1.5 mm, motor coils 0.8 mm. A track is narrowed only where pins are too close (VBAT_F at Q1 is 1.5 mm).
+2. **Signals** at 0.3 mm. Top layer prefers left-right runs, bottom prefers up-down, so they cross without fighting. Nets that fail get moved to the front and everything is re-routed (up to 8 passes).
+3. **GND** is mostly the copper pour on both sides, tied together by 47 stitching vias. Pads the pour can't reach get a short GND track.
+4. `cleanup.py` removes redundant vias, then the pours are filled and DRC runs.
+
+Result: 402 track segments, 102 vias (47 are GND stitching), 0 unconnected, 0 clearance errors. Remaining DRC items are silkscreen text overlaps (cosmetic) and the intended ESP32-over-H2 overlap.
+
+**Re-running `build_all.sh` or `route_all.sh` erases this routing and makes it again.** If you hand-edit tracks in KiCad, stop using the scripts for the board.
+
+## Before export
+1. Open `zav.kicad_pcb`, press **B** (refill zones), run DRC (Inspect, Design Rules Checker).
+2. Tidy silkscreen labels that overlap (cosmetic).
+3. Plot Gerbers + drill files into `gerbers/` (File, Fabrication Outputs).
 
 ## Check before ordering (GUESSES)
 - [ ] **ESP32 board**: is yours the 30-pin DOIT layout with rows 25.4 mm apart? Measure. A 38-pin board needs a new footprint.

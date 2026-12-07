@@ -45,6 +45,15 @@ else:
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         b.Add(z)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    # pads whose thermal relief ends up with a single spoke: connect them solid instead
+    pcbnew.WriteDRCReport(b, "/tmp/zav_drc_pre.txt", pcbnew.EDA_UNITS_MILLIMETRES, True)
+    starved = re.findall(r"\[starved_thermal\].*?\n.*?\n.*?\n\s*@\([^)]*\): PTH pad (\S+) \[\S+\] of (\S+)", open("/tmp/zav_drc_pre.txt").read())
+    if starved:
+        for num, ref in starved:
+            for p in b.FindFootprintByReference(ref).Pads():
+                if p.GetNumber() == num: p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+        print("solid zone connection:", starved)
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     pcbnew.SaveBoard(PCB, b)
     pcbnew.WriteDRCReport(b, os.path.join(HERE, "..", "drc_report.txt"), pcbnew.EDA_UNITS_MILLIMETRES, True)
     print(open(os.path.join(HERE, "..", "drc_report.txt")).read()[:3000])
