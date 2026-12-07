@@ -9,11 +9,11 @@ import bridgeFootY, bridgeFootX, bridgeFootHeight from "chassisDatums.kcl"
 plateWidth = 148mm
 plateDepth = 94mm
 corner = 5mm
-railWidth = 104mm
+railWidth = 109mm
 railWall = 3mm
 railHeight = 7.5mm
 batteryWidth = 35mm
-batteryLength = 105mm
+batteryLength = 110mm // Gens Ace 2200 3S is 107 x 33.5 x 22 mm (+-5 mm)
 batteryClearance = 0.8mm
 strapLength = 20mm
 strapWidth = 4mm

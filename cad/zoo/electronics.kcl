@@ -26,9 +26,9 @@ export imu = roundedBlank(
 )
   |> appearance(color = "#315353")
 export battery = roundedBlank(
-  width = 105mm,
-  depth = 35mm,
-  height = 25mm,
+  width = 107mm,
+  depth = 33.5mm,
+  height = 22mm,
   corner = 3mm,
 )
   |> appearance(color = "#53595A", roughness = 78)
