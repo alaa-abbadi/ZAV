@@ -1,109 +1,44 @@
-# ZAV Build Journal
-
-> Mirror of my Hack Club Fabricate journal (Journal mode, Tier 1).
-> One entry per work session. Newest at the bottom. Every entry has: date, hours, what I did, what broke, what I learned, next step, and at least one photo/screenshot.
-
-**Total hours logged:** 0 h
-
+---
+title: "ZAV: Zero-Angle Vehicle"
+github: "https://github.com/alaa-abbadi/ZAV"
+description: "ZAV is a two-wheeled self-balancing robot. An IMU senses tilt 500 times a second, and an ESP32-S3 runs a cascaded PID controller that drives stepper motors under the robot to keep it at 0°. I'm designing the 3D-printed body in Onshape and a custom carrier PCB in KiCad. Phase 2 (ZAV-2) adds a 3-joint robot arm, with center-of-mass feedforward so it can grab things while balancing."
+created_at: "2026-12-06"
+total_time: "10h"
 ---
 
-## Devlog #1 — Planning ZAV (2026-12-06)
+# December 6, 2026: initialized working on ZAV and finished its design
+<!-- fabricate:entry 4929 -->
 
-**Hours:** _x h_
-**Phase:** 0 — Planning
+finished planning of ZAV
+its basically a two-wheeled self-balancing robot with an arm, which leans back before the arm moves so it doesn't wobble.
 
-### What is ZAV?
-ZAV (Zero-Angle Vehicle) is a two-wheeled self-balancing robot with a 6-axis arm and gripper. The trick: it uses **center-of-mass feedforward**. Before the arm moves, the robot already leans the opposite way, so it doesn't wobble when it reaches out.
+Set up the Repo and readme. 
+then set up the folders and made a parts list, journal, and 2 licenses, MIT for code, and CERN-OHL-P for hardware )
 
-### The 5 systems
+started learning CAD modelling
 
-```
-            ┌──────────────────────────┐
-            │  5. ARM  (6-axis + grip) │  7x STS3215 servos
-            └────────────┬─────────────┘
-                         │ CoM shift → feedforward lean
-┌────────────┐   ┌───────▼────────┐   ┌──────────────┐
-│ 3. SENSING │──▶│ 4. CONTROL     │──▶│ 2. DRIVE     │
-│ MPU6050    │   │ ESP32          │   │ 2x NEMA17 +  │
-│ tilt angle │   │ PID @ 500 Hz   │   │ TMC2209      │
-└────────────┘   └───────▲────────┘   └──────────────┘
-                         │
-            ┌────────────┴─────────────┐
-            │ 1. POWER  3S LiPo → bucks│  5 V + 7.4 V, fuse, kill switch
-            └──────────────────────────┘
-```
+finished learning and designing the ZAV moving robot with an arm
+has a chassis, 3 decks, battery holder, 6 axis arm, and a gripper
+find wheels going from 90mm to 100mm 
+fixed motors that now hang under the bottom deck used to scrape the ground at 5 degrees, now its 15 degrees.
+shrank the deck gap from 57 to 25 mm
+about 2kg total, 478 for the arm. and the centre of mass about 101 mm above the axle
+colors are glossy dark blue frame, black servos and wheels,  white side shroud and horns
+![](https://fabricate.hackclub-assets.com/6b7e62e989a81eac666a27e41b042f33815748267a5923fc548765607a96ceb3/image-png/Screenshot%202026-12-06%20at%209.29.38%E2%80%AFPM.png)
+![](https://fabricate.hackclub-assets.com/b67df873ee11d19158856b3fdaf326ff4752dc0ae89a3400d1acfdeb9be227dd/image-png/Screenshot%202026-12-06%20at%209.29.48%E2%80%AFPM.png)
+![](https://fabricate.hackclub-assets.com/1901c18bd28ef56c907071043da91634ed1bc32a4cb30a08d0ed27678a239a45/image-png/Screenshot%202026-12-06%20at%209.29.57%E2%80%AFPM.png)
 
-| # | System | Parts | Job |
-|---|--------|-------|-----|
-| 1 | Power | 3S 2200 mAh LiPo, XT60, fuse, 5 V + 7.4 V bucks, kill switch | Feed everything safely |
-| 2 | Drive | 2x NEMA17, 2x TMC2209 (SpreadCycle), 100 mm wheels | Move wheels to stay upright |
-| 3 | Sensing | MPU6050 (+ optional VL53L0X) | Measure tilt angle |
-| 4 | Control | ESP32 (core 1 balance 500 Hz, core 0 arm/WiFi 50 Hz) | Cascaded PID + state machine |
-| 5 | Arm | 7x Feetech STS3215, 6-axis + gripper | Grab things without falling over |
+**Total time spent: 5h**
 
-### Build phases
-1. Bench test parts
-2. Balance with a dummy weight for 60 s
-3. PCB v1
-4. Arm alone (reach 5 points)
-5. Arm mounted, hold 3 poses
-6. Feedforward OFF vs ON comparison
-7. Drive and grab
+# December 7, 2026: ZAV now has a body and a brain
+<!-- fabricate:entry 5058 -->
 
-### Today I
-- [ ] Picked the name, tier, and wrote the README
-- [ ] Set up the repo folders
-- [ ] _add more_
+ok so for today I locked in on the PCB.
+schematic has 45 total parts ( which I spent a lot of time on lmao ) 
+and including a really convenient feature that includes a kill switch that stops the motors if its pressed or unplugged.
+and a servo bus chip
+layout is a 100 x 80mm, fits the robot's middle deck, with the motion sensor (IMU) right above the axle
+routed with priority for power, wide tracks, ground copper on both sides, and the design rules check passes except for some overlapping labels
+![](https://fabricate.hackclub-assets.com/968e236777c70c8f9a81ef46ca8218e500f8ebd091b7e52e7a5704100bed5bf2/image-png/Screenshot%202026-12-07%20at%206.49.24%E2%80%AFPM.png)
 
-### What I learned
-_…_
-
-### Next
-- Onshape NEMA17 motor mount
-- Wokwi IMU tilt simulation
-
-### Media
-![ZAV banner](media/renders/zav-banner.png)
-
----
-
-## Devlog #2: Designing the body (2026-12-06)
-
-**Hours:** _x h (fill in)_
-**Phase:** 0, Design
-
-### What I did
-- Started learning Onshape (modelling the NEMA 17 motor).
-- Switched to Zoo Design Studio and used its AI (Zookeeper) to generate a full parametric draft in KCL: chassis, 3 decks, battery cradle, 6-axis arm and gripper. I then edited the KCL with help from an AI assistant.
-- Moved the motors so they hang under the bottom deck. In the first draft the crash bars hit the ground at about 5 degrees of lean. Now the wheels are clearly the lowest point: 17 mm clearance at 15 degrees, crash bars touch at about 43 degrees.
-- Wheels 90 to 100 mm.
-- Put the IMU on the PCB, directly above the axle on the centre line, and set the PCB interface (100 x 80 mm, 4x M3).
-- Glossy dark blue, black and white colour scheme. Exported a STEP file and a banner render.
-
-### What broke / problems
-- The AI draft looked good but had a real balance problem: the body was lower than the wheels at small lean angles.
-- Switched from ESP32-S3 to a plain ESP32 DevKit V1 (30-pin), which the PCB is built around.
-
-### What I learned
-- For a balancing robot, the wheels must be the lowest point at every lean angle you expect, or it trips over itself.
-- Estimated mass about 1.9 kg, arm about 478 g, centre of mass about 101 mm above the axle. A higher centre of mass falls more slowly, which makes balancing easier.
-
-### Next
-- Finish the PCB, then submit for design review.
-- Bench test: ESP32 + MPU6050 tilt angle.
-
-### Media
-![render](media/renders/zav-home-render.png)
-
----
-
-<!-- Copy this template for each new entry
-## Devlog #N — Title (YYYY-MM-DD)
-**Hours:** x h
-**Phase:**
-### What I did
-### What broke / problems
-### What I learned
-### Next
-### Media
--->
+**Total time spent: 5h**
