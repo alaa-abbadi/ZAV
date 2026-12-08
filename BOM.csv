@@ -46,8 +46,8 @@ Item,Part,Qty,Unit price USD,Total USD,Vendor,Link,Notes
 45,"PCB J4, J11, J12: male header 1x40 (cut to 4, 4, 8)",1,0.15,0.15,LCSC,https://www.lcsc.com/product-detail/C2337.html,price estimate
 46,"3D print: body + arm parts in plastic (2 wheels, 2 motor mounts, bottom/middle/top decks, battery cradle, arm bridge, shroud, shoulder mast, arm links, gripper)",1,60.00,60.00,JLC3DP,https://jlc3dp.com/,"estimate (~700 cm3 solid, ~500 g at 50% infill); upload STLs for the real price. Ask for PETG or ABS on the motor mounts (PLA softens near warm motors)"
 47,3D print: 2 tire rings in TPU,1,5.00,5.00,JLC3DP,https://jlc3dp.com/,estimate; ~11 cm3 total
-48,3D print: 6 servo horn adapters in METAL (SLM aluminium 6061),6,5.00,30.00,JLC3DP,https://jlc3dp.com/news/jlc3dp-launches-slm-aluminum6061-3d-printing,"""from $5"" per part; 24 mm x 4 mm discs, these carry the most torque so metal helps here"
+48,"3D print: 6 servo horn adapters in PETG (was SLM aluminium, changed to fit the grant cap)",6,1.00,6.00,JLC3DP,https://jlc3dp.com/,"estimate; 24 mm x 4 mm discs, 100% infill PETG; reprint in metal later if they strip"
 49,Shipping: LCSC parts,1,10.00,10.00,LCSC,,estimate
 50,Shipping: JLCPCB boards + JLC3DP prints (one combined order),1,25.00,25.00,JLCPCB,,estimate; order boards and prints together to share shipping
 51,"Shipping: Amazon, Waveshare, eBay, hobby stores (combined)",1,45.75,45.75,various,,"estimate, depends on country; includes 5.75 eBay buck shipping"
-TOTAL,Parts + printing + shipping,,,458.87,,,
+TOTAL,Parts + printing + shipping,,,434.87,,,
