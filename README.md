@@ -51,12 +51,20 @@ flowchart LR
 ```
 ZAV/
 ├── README.md      ← you are here
+├── JOURNAL.md     ← build log (mirrored from Fabricate)
+├── BOM.csv        ← parts list with links and total
 ├── cad/           ← Zoo KCL source (cad/zoo) + STEP export (cad/exports)
 ├── pcb/           ← KiCad project files
 ├── firmware/      ← ESP32 code (PlatformIO)
 ├── tools/         ← Python plotter + arm planner
-└── docs/          ← diagrams, wiring, test results
+├── docs/          ← diagrams, wiring, test results
+└── media/         ← renders and screenshots
 ```
+
+**CAD files**
+- Source CAD (Zoo Design Studio, KCL): [`cad/zoo/`](cad/zoo/) (open `cad/zoo/main.kcl`)
+- Full assembly STEP (body, battery, PCB and ESP32 outlines): [`cad/exports/zav-home.step`](cad/exports/zav-home.step)
+- PCB STEP: [`cad/exports/zav-pcb.step`](cad/exports/zav-pcb.step)
 
 ---
 
