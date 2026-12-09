@@ -35,7 +35,7 @@ flowchart LR
 | Brain | ESP32 (dual-core: core 1 balance loop, core 0 arm + WiFi) |
 | Sensing | MPU6050 IMU |
 | Balance drive | 2× NEMA 17 steppers + TMC2209 drivers |
-| Arm | 7× Waveshare ST3215 (STS3215 type) smart servos (6-axis arm + gripper) |
+| Arm | 7× Feetech STS3215 7.4 V serial bus servos (6-axis arm + gripper) |
 | Power | 3S LiPo (11.1 V), 5 V and 7.4 V regulators |
 | Electronics | Custom carrier PCB designed in KiCad |
 | Body | 3D-printed decks, motor mounts, arm links, gripper, crash bars, 100 mm wheels (Zoo Design Studio, KCL) |
