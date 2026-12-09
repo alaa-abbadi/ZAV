@@ -1,5 +1,5 @@
-** Drc report for ../zav.kicad_pcb **
-** Created on 2026-12-07 15:08:03 **
+** Drc report for pcb/zav.kicad_pcb **
+** Created on 2026-12-09 15:25:38 **
 
 ** Found 74 DRC violations **
 [silk_overlap]: Silkscreen overlap
