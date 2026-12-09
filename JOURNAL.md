@@ -3,7 +3,7 @@ title: "ZAV: Zero-Angle Vehicle"
 github: "https://github.com/alaa-abbadi/ZAV"
 description: "ZAV is a two-wheeled self-balancing robot. An IMU senses tilt 500 times a second, and an ESP32-S3 runs a cascaded PID controller that drives stepper motors under the robot to keep it at 0°. I'm designing the 3D-printed body in Onshape and a custom carrier PCB in KiCad. Phase 2 (ZAV-2) adds a 3-joint robot arm, with center-of-mass feedforward so it can grab things while balancing."
 created_at: "2026-12-06"
-total_time: "10h"
+total_time: "12h"
 ---
 
 # December 6, 2026: initialized working on ZAV and finished its design
@@ -42,3 +42,23 @@ routed with priority for power, wide tracks, ground copper on both sides, and th
 ![](https://fabricate.hackclub-assets.com/968e236777c70c8f9a81ef46ca8218e500f8ebd091b7e52e7a5704100bed5bf2/image-png/Screenshot%202026-12-07%20at%206.49.24%E2%80%AFPM.png)
 
 **Total time spent: 5h**
+
+# December 9, 2026: finding components for my cart list,PCB fixes, 3d print quot
+<!-- fabricate:entry 5615 -->
+
+okay so I did a bunch of stuff today
+
+for PCB copper , I found out that 2 oz copper cost 35.80 dollars. so I widened the battery path instead. from 1.5mm to 3-4 mm, and stayed at 1 oz.
+
+there was also an ESP 32 width problem. I picked a shut board but couldn't confirm its row spacing, so I added a second hole row so both 25.4 and 22.86 mm boards fit. its a smart idea cuz I didn't know if the board was the wide one or the narrow one. so I made the PCB fix both :>
+the extra row is wired to the same pins so whichever row the socket sits in every signal stiff connects. it costs nothing on the PCB and it removes the risk of a 5 dollar board plus 2 weeks of shipping being wasted
+
+for 3d prints 26 parts are exported from the CAD into STLs, JLC3DP quotes resin 65$ vs ABS >= 200. I picked resin and will tap M3 threads.
+
+for tires JLC can't print TPU thinner than 10mm , so I switched to 95mm rubber o-rings
+
+a lifehack shipping trick. I made the pcb ship in the same box as the print so it adds 0 dollars of shipping
+
+![](https://fabricate.hackclub-assets.com/1422bece1435e9bb029c464012db1fb3608d07d43067d863d95c195e12feed57/image-png/Screenshot%202026-12-09%20at%207.06.43%E2%80%AFPM.png)
+
+**Total time spent: 2h**
