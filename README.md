@@ -92,55 +92,64 @@ Built by [Alaa Abbadi](https://github.com/alaa-abbadi).
 
 | # | Part | Qty | Unit (USD) | Total (USD) | Link |
 |---|---|---|---|---|---|
-| 1 | ESP32 DevKit V1 30-pin WROOM-32, USB-C (2-pack, 1 spare) | 1 | 12.99 | 12.99 | [Amazon](https://amazon.com/ESP-WROOM-32-Development-Bluetooth-Microcontroller-ESP32-DevKitC-32/dp/B0D8SXW8JP) |
-| 2 | GY-521 MPU6050 IMU (3-pack, 2 spares) | 1 | 8.99 | 8.99 | [Amazon](https://www.amazon.com/HUAREW-MPU6050-Gyroscope-Accelerometer-Converter/dp/B0CRVR1P66) |
-| 3 | NEMA17 stepper 17HS4401S, 40 mm, 1.5 A | 2 | 8.10 | 16.20 | [OpenELAB](https://openelab.io/products/hanpose-nema17-42mm-12v-stepper) |
-| 4 | BIGTREETECH TMC2209 V1.3 driver | 2 | 6.30 | 12.60 | [3DJake](https://3djake.com/bigtreetech/stepper-motor-driver) |
-| 5 | M3 cup-point set screws (wheel D-shaft lock, goes into printed wheel insert) | 1 | 6.99 | 6.99 | [Amazon](https://www.amazon.com/Black-Socket-Screw-Assortment-200pcs/dp/B07H5P7J5P) |
-| 6 | M3 x 40 mm aluminium standoffs, female-female (4 needed, deck posts) | 1 | 7.99 | 7.99 | [Amazon](https://www.amazon.com/uxcell-Aluminum-Standoff-Fastener-Quadcopter/dp/B01NCYV2Z1) |
-| 7 | Waveshare ST3215 serial bus servo, 7.4 V (STS3215 equivalent) | 7 | 16.31 | 114.17 | [Waveshare](https://www.waveshare.com/st3215-servo.htm?sku=33014) |
-| 8 | 3S LiPo 2200 mAh 25C, XT60 (Gens Ace) | 1 | 19.99 | 19.99 | [BuddyRC](https://buddyrc.com/products/gens-ace-25c-2200mah-11-1v-3s-lipo-battery-pack-with-xt60-plug) |
-| 9 | B3AC 2S/3S LiPo balance charger (AC, no extra PSU) | 1 | 12.00 | 12.00 | [HobbyKing](https://hobbyking.com/hobbykingr-b3ac-compact-charger-eu-plug.html) |
-| 10 | LiPo fireproof storage bag | 1 | 8.99 | 8.99 | [Bambu Lab store](https://asia.store.bambulab.com/en/products/lipo-battery-fireproof-storage-bag) |
-| 11 | 300 W 20 A CC-CV buck module (15 A continuous, set 7.4 V, servo rail) | 1 | 6.54 | 6.54 | [eBay](https://www.ebay.com/itm/145281176602) |
-| 12 | MP1584EN 3 A mini buck module (set 5 V, logic rail) | 1 | 1.50 | 1.50 | [AliExpress](https://www.aliexpress.com/item/32261885063.html) |
-| 13 | XT60 inline on/off switch lead, 14 AWG | 1 | 8.99 | 8.99 | [Amazon](https://amazon.com/Antianxia-Connectors-14AWG-16in-Motorcycles-Connections/dp/B0D5D2H2P4) |
-| 14 | Kill switch: 16 mm latching mushroom e-stop, 1NO+1NC (use NC) | 1 | 7.99 | 7.99 | [Amazon](https://www.amazon.com/Latching-Mushroom-Emergency-Button-Switch/dp/B0B33ZG1ZW) |
-| 15 | Brass heat-set inserts M3 x 4 mm (50) | 1 | 5.95 | 5.95 | [Adafruit](https://www.adafruit.com/products/4255) |
-| 16 | M3 socket head screw + nut kit | 1 | 12.99 | 12.99 | [Amazon](https://www.amazon.com/702PCS-M3-Screws-Nuts-Assortment/dp/B0C8M4WK8D) |
-| 17 | 14 AWG silicone wire red/black 10 ft | 1 | 9.99 | 9.99 | [Amazon](https://www.amazon.com/BNTECHGO-Flexible-Conductor-Resistant-Extension/dp/B08PBZG7QL) |
-| 18 | Carrier PCB v1, 2 layers, 100 x 80 mm (5 pcs) | 1 | 2.00 | 2.00 | [JLCPCB](https://jlcpcb.com/features/pcb-prototype) |
-| 19 | PCB J1: XT60PW-M board connector | 1 | 0.60 | 0.60 | [LCSC](https://www.lcsc.com/product-detail/C98732.html) |
-| 20 | PCB F1: Keystone 3568 mini blade fuse holder | 1 | 0.80 | 0.80 | [LCSC](https://www.lcsc.com/product-detail/C5249699.html) |
-| 21 | PCB F1 fuse: 15 A mini blade fuse | 1 | 0.30 | 0.30 | [LCSC](https://www.lcsc.com/product-detail/Blade-Fuses_Littelfuse_0297015-WXNV_15A-32V_C151095.html) |
-| 22 | PCB Q1: IRF4905PBF P-MOSFET TO-220 | 1 | 0.90 | 0.90 | [LCSC](https://www.lcsc.com/product-detail/C2564.html) |
-| 23 | PCB Q2: BS170 N-MOSFET TO-92 | 1 | 0.20 | 0.20 | [LCSC](https://www.lcsc.com/product-detail/C111691.html) |
-| 24 | PCB U4: SN74LVC2G241DCTR buffer | 1 | 0.30 | 0.30 | [LCSC](https://www.lcsc.com/product-detail/C2676069.html) |
-| 25 | PCB C1: 470 uF 25 V, 10 mm | 1 | 0.10 | 0.10 | [LCSC](https://www.lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-Leaded_470uF-25V_C44594.html) |
-| 26 | PCB C2: 1000 uF 16 V, 10 mm | 1 | 0.15 | 0.15 | [LCSC](https://www.lcsc.com/product-detail/C165516.html) |
-| 27 | PCB C3: 100 uF 25 V, 8 mm | 1 | 0.10 | 0.10 | [LCSC](https://www.lcsc.com/product-detail/C350221.html) |
-| 28 | PCB C5, C6: 100 uF 35 V, 6.3 mm | 2 | 0.05 | 0.10 | [LCSC](https://www.lcsc.com/product-detail/C19504.html) |
-| 29 | PCB C4, C7, C8: 100 nF ceramic, 2.54 mm | 3 | 0.10 | 0.30 | [LCSC](https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-Leaded_KEMET-C320C104K5R5TA_C600221.html) |
-| 30 | PCB R1, R6, R9, R11-R14: 10 k axial | 7 | 0.02 | 0.14 | [LCSC](https://www.lcsc.com/product-detail/C410695.html) |
-| 31 | PCB R3, R8: 100 k axial | 2 | 0.02 | 0.04 | [LCSC](https://www.lcsc.com/product-detail/Through-Hole-Resistors_CCO-Chian-Chia-Elec-MF1-4W-100K-1-T_C119369.html) |
-| 32 | PCB R4: 22 k axial | 1 | 0.02 | 0.02 | [LCSC](https://www.lcsc.com/product-detail/C58612.html) |
-| 33 | PCB R2, R5: 1 k axial | 2 | 0.02 | 0.04 | [LCSC](https://www.lcsc.com/product-detail/C410696.html) |
-| 34 | PCB R7, R10: 100 ohm axial | 2 | 0.02 | 0.04 | [LCSC](https://www.lcsc.com/product-detail/Through-Hole-Resistors_TyoHM-RD-1-4W-100R-J-T-B-A1_C433780.html) |
-| 35 | PCB R15: 330 ohm axial | 1 | 0.02 | 0.02 | [LCSC](https://www.lcsc.com/product-detail/Metal-Film-Resistor-TH_330R-3300-1_C119313.html) |
-| 36 | PCB D1: 3 mm LED green | 1 | 0.05 | 0.05 | [LCSC](https://www.lcsc.com/product-detail/Light-Emitting-Diodes-LED_3mm-Green_C85161.html) |
-| 37 | PCB D2: 3 mm LED blue | 1 | 0.05 | 0.05 | [LCSC](https://www.lcsc.com/product-detail/Light-Emitting-Diodes-LED_3mmled-Blue-light-Have-side_C86881.html) |
-| 38 | PCB SW1, SW2: 6 mm tactile button | 2 | 0.10 | 0.20 | [LCSC](https://www.lcsc.com/product-detail/C455198.html) |
-| 39 | PCB J3: 5.08 mm screw terminal 2-pos (2 side by side = 4-pos) | 2 | 0.15 | 0.30 | [LCSC](https://www.lcsc.com/product-detail/C474952.html) |
-| 40 | PCB J6, J7: JST XH 4-pin (motors) | 2 | 0.10 | 0.20 | [LCSC](https://www.lcsc.com/product-detail/C144395.html) |
-| 41 | PCB J9, J10: Molex SPOX 5267 3-pin header 22-03-5035 (mates servo 5264 plug; same 2.5 mm pads as XH) | 2 | 0.15 | 0.30 | [LCSC](https://www.lcsc.com/product-detail/PCB-Connectors-Headers-Male-Pins_MOLEX-22035035_C293315.html) |
-| 42 | PCB J8: JST XH 2-pin (kill switch) | 1 | 0.06 | 0.06 | [LCSC](https://www.lcsc.com/product-detail/C158012.html) |
-| 43 | PCB: female header 1x15 (ESP32 socket) | 2 | 0.15 | 0.30 | [LCSC](https://www.lcsc.com/product-detail/C124408.html) |
-| 44 | PCB: female header 1x8 (TMC2209 x2, GY-521) | 5 | 0.10 | 0.50 | [LCSC](https://www.lcsc.com/product-detail/C27438.html) |
-| 45 | PCB J4, J11, J12: male header 1x40 (cut to 4, 4, 8) | 1 | 0.15 | 0.15 | [LCSC](https://www.lcsc.com/product-detail/C2337.html) |
-| 46 | 3D print: body + arm parts in plastic (2 wheels, 2 motor mounts, bottom/middle/top decks, battery cradle, arm bridge, shroud, shoulder mast, arm links, gripper) | 1 | 60.00 | 60.00 | [JLC3DP](https://jlc3dp.com/) |
-| 47 | 3D print: 2 tire rings in TPU | 1 | 5.00 | 5.00 | [JLC3DP](https://jlc3dp.com/) |
-| 48 | 3D print: 6 servo horn adapters in METAL (SLM aluminium 6061) | 6 | 5.00 | 30.00 | [JLC3DP](https://jlc3dp.com/news/jlc3dp-launches-slm-aluminum6061-3d-printing) |
-| 49 | Shipping: LCSC parts | 1 | 10.00 | 10.00 | LCSC |
-| 50 | Shipping: JLCPCB boards + JLC3DP prints (one combined order) | 1 | 25.00 | 25.00 | JLCPCB |
-| 51 | Shipping: Amazon, Waveshare, eBay, hobby stores (combined) | 1 | 45.75 | 45.75 | various |
-| | **Total incl. shipping** | | | **458.87** | |
+| 1 | NEMA17 17HS4401S stepper, 40 mm, 1.5 A (3-pack, 1 spare) | 1 | 24.58 | 24.58 | [AliExpress](https://www.aliexpress.com/item/1005005882534386.html) |
+| 2 | BIGTREETECH TMC2209 V1.3 stepper driver | 2 | 8.05 | 16.1 | [AliExpress](https://www.aliexpress.com/item/33029587820.html) |
+| 3 | GY-521 MPU6050 IMU | 1 | 3.17 | 3.17 | [AliExpress](https://www.aliexpress.com/item/1005006145823876.html) |
+| 4 | Feetech STS3215 7.4 V serial bus servo, 6-pack (RCmall) | 1 | 113.81 | 113.81 | [AliExpress](https://www.aliexpress.com/item/1005009390989235.html) |
+| 5 | Feetech STS3215 7.4 V serial bus servo, single | 1 | 25.29 | 25.29 | [AliExpress](https://www.aliexpress.com/item/1005008534578683.html) |
+| 6 | 300 W 20 A CC-CV buck module (set 7.4 V, servo rail) | 1 | 6.32 | 6.32 | [AliExpress](https://www.aliexpress.com/item/1000000156707453.html) |
+| 7 | MP1584EN buck module, fixed 5 V (logic rail) | 1 | 3.44 | 3.44 | [AliExpress](https://www.aliexpress.com/item/1005008248152058.html) |
+| 8 | XT60 heavy-duty inline on/off switch | 1 | 6.74 | 6.74 | [AliExpress](https://www.aliexpress.com/item/1005005224857810.html) |
+| 9 | 16 mm latching e-stop button, small head (kill switch, 16.2 mm hole in shroud) | 1 | 4.77 | 4.77 | [AliExpress](https://www.aliexpress.com/item/1005009505038209.html) |
+| 10 | Mini blade fuse holder, inline, 15 A | 1 | 4.4 | 4.4 | [AliExpress](https://www.aliexpress.com/item/1005007524710574.html) |
+| 11 | 14 AWG silicone wire, red/black pair, 1 m | 1 | 6.34 | 6.34 | [AliExpress](https://www.aliexpress.com/item/1005008409314314.html) |
+| 12 | JST XH2.54 pre-crimped connector kit, 2 to 6 pin | 1 | 10.05 | 10.05 | [AliExpress](https://www.aliexpress.com/item/1005008151585881.html) |
+| 13 | Brass inserts M3, OD 4.2 mm, 4 mm long (50) | 1 | 4.74 | 4.74 | [AliExpress](https://www.aliexpress.com/item/1005003582355741.html) |
+| 14 | M3 hex socket screw + nut kit (420 pcs) | 1 | 12.0 | 12.0 | [AliExpress](https://www.aliexpress.com/item/1005003776689434.html) |
+| 15 | M3 x 40 mm standoffs, female-female (30) | 1 | 12.8 | 12.8 | [AliExpress](https://www.aliexpress.com/item/1005008713639234.html) |
+| 16 | M3 x 10 mm grub screws, cup point (50) | 1 | 2.35 | 2.35 | [AliExpress](https://www.aliexpress.com/item/1005003460371315.html) |
+| 17 | NBR O-ring OD 95 x CS 4 mm (10) | 1 | 5.68 | 5.68 | [AliExpress](https://www.aliexpress.com/item/1005003036517385.html) |
+| 18 | Soldering iron kit, 60 W adjustable, UK plug | 1 | 5.49 | 5.49 | [AliExpress](https://www.aliexpress.com/item/1005012604108168.html) |
+| 19 | Solder wire 63/37, 0.8 mm, 100 g | 1 | 6.58 | 6.58 | [AliExpress](https://www.aliexpress.com/item/1005013403956153.html) |
+| 20 | 18-in-1 wire stripper / crimper | 1 | 6.85 | 6.85 | [AliExpress](https://www.aliexpress.com/item/1005010326441091.html) |
+| 21 | Heat shrink tubing kit (127 pcs) | 1 | 3.73 | 3.73 | [AliExpress](https://www.aliexpress.com/item/1005007103309007.html) |
+| 22 | ANENG SZ308 multimeter | 1 | 7.65 | 7.65 | [AliExpress](https://www.aliexpress.com/item/1005007428133018.html) |
+| 23 | ESP32 DevKit 30-pin WROOM-32 (Shutao, 2-pack, 1 spare) | 1 | 17.07 | 17.07 | [Amazon.sa](https://www.amazon.sa/s?k=Shutao+ESP32+30pin+WROOM-32) |
+| 24 | 3S LiPo 2200 mAh, XT60 (SAK) | 1 | 34.13 | 34.13 | [Amazon.sa](https://www.amazon.sa/s?k=SAK+3S+2200mAh+XT60) |
+| 25 | KASTWAVE B3AC 2S/3S LiPo balance charger | 1 | 19.58 | 19.58 | [Amazon.sa](https://www.amazon.sa/s?k=KASTWAVE+B3AC+LiPo+charger) |
+| 26 | LiPo fireproof bag (2-pack) | 1 | 16.0 | 16.0 | [Amazon.sa](https://www.amazon.sa/s?k=LiPo+safe+bag) |
+| 27 | 3D prints: 26 body + arm parts in 9600 resin (cad/stl) | 1 | 65.34 | 65.34 | [JLC3DP](https://jlc3dp.com/) |
+| 28 | Carrier PCB v1, 2 layers, 1 oz, 5 pcs (pcb/production/gerbers.zip) | 1 | 5.3 | 5.3 | [JLCPCB](https://jlcpcb.com/) |
+| 29 | JLC coupon | 1 | -10.0 | -10.0 | JLCPCB |
+| 30 | PCB J1: XT60PW-M board connector | 1 | 0.5900 | 0.59 | [LCSC](https://www.lcsc.com/product-detail/C98732.html) |
+| 31 | PCB F1 fuse: 15 A mini blade (10, spares) | 10 | 0.1100 | 1.10 | [LCSC](https://www.lcsc.com/product-detail/C151095.html) |
+| 32 | PCB Q1: IRF4905PBF P-MOSFET | 1 | 0.6100 | 0.61 | [LCSC](https://www.lcsc.com/product-detail/C2564.html) |
+| 33 | PCB Q2: BS170 N-MOSFET | 5 | 0.2100 | 1.05 | [LCSC](https://www.lcsc.com/product-detail/C258163.html) |
+| 34 | PCB U4: SN74LVC2G241DCTR buffer | 1 | 0.7100 | 0.71 | [LCSC](https://www.lcsc.com/product-detail/C2676069.html) |
+| 35 | PCB C1: 470 uF 25 V | 10 | 0.0740 | 0.74 | [LCSC](https://www.lcsc.com/product-detail/C44594.html) |
+| 36 | PCB C2: 1000 uF 16 V | 5 | 0.2320 | 1.16 | [LCSC](https://www.lcsc.com/product-detail/C165516.html) |
+| 37 | PCB C3: 100 uF 25 V | 5 | 0.2140 | 1.07 | [LCSC](https://www.lcsc.com/product-detail/C350221.html) |
+| 38 | PCB C5, C6: 100 uF 35 V | 20 | 0.0370 | 0.74 | [LCSC](https://www.lcsc.com/product-detail/C19504.html) |
+| 39 | PCB C4, C7, C8: 100 nF | 5 | 0.2700 | 1.35 | [LCSC](https://www.lcsc.com/product-detail/C600221.html) |
+| 40 | PCB R1, R6, R9, R11-R14: 10 k | 50 | 0.0148 | 0.74 | [LCSC](https://www.lcsc.com/product-detail/C410695.html) |
+| 41 | PCB R3, R8: 100 k | 50 | 0.0112 | 0.56 | [LCSC](https://www.lcsc.com/product-detail/C119369.html) |
+| 42 | PCB R4: 22 k | 50 | 0.0126 | 0.63 | [LCSC](https://www.lcsc.com/product-detail/C58612.html) |
+| 43 | PCB R2, R5: 1 k | 50 | 0.0150 | 0.75 | [LCSC](https://www.lcsc.com/product-detail/C410696.html) |
+| 44 | PCB R7, R10: 100 ohm | 50 | 0.0112 | 0.56 | [LCSC](https://www.lcsc.com/product-detail/C119304.html) |
+| 45 | PCB R15: 330 ohm | 50 | 0.0118 | 0.59 | [LCSC](https://www.lcsc.com/product-detail/C119313.html) |
+| 46 | PCB D1: 3 mm LED green | 20 | 0.0365 | 0.73 | [LCSC](https://www.lcsc.com/product-detail/C85161.html) |
+| 47 | PCB D2: 3 mm LED blue | 10 | 0.0450 | 0.45 | [LCSC](https://www.lcsc.com/product-detail/C86881.html) |
+| 48 | PCB SW1, SW2: 6 mm button | 10 | 0.0540 | 0.54 | [LCSC](https://www.lcsc.com/product-detail/C455198.html) |
+| 49 | PCB J3: 5.08 mm screw terminal 2-pos | 5 | 0.1940 | 0.97 | [LCSC](https://www.lcsc.com/product-detail/C474952.html) |
+| 50 | PCB J6, J7: JST XH 4-pin | 10 | 0.0510 | 0.51 | [LCSC](https://www.lcsc.com/product-detail/C144395.html) |
+| 51 | PCB J9, J10: Molex SPOX 22-03-5035 3-pin (servo) | 5 | 0.0980 | 0.49 | [LCSC](https://www.lcsc.com/product-detail/C293315.html) |
+| 52 | PCB J8: JST XH 2-pin | 20 | 0.0375 | 0.75 | [LCSC](https://www.lcsc.com/product-detail/C158012.html) |
+| 53 | PCB ESP32 socket: female header 1x15 | 5 | 0.2860 | 1.43 | [LCSC](https://www.lcsc.com/product-detail/C124408.html) |
+| 54 | PCB TMC2209 x2 + GY-521: female header 1x8 | 5 | 0.1220 | 0.61 | [LCSC](https://www.lcsc.com/product-detail/C27438.html) |
+| 55 | PCB J4, J11, J12: male header 1x40 | 5 | 0.1640 | 0.82 | [LCSC](https://www.lcsc.com/product-detail/C2337.html) |
+| 56 | LCSC discounts | 1 | -3.03 | -3.03 | [LCSC](https://www.lcsc.com/) |
+| 57 | Shipping: AliExpress (servo 6-pack SAR 46.10 + grub screws SAR 8.48, rest Choice free) | 1 | 14.55 | 14.55 | AliExpress |
+| 58 | Shipping: JLC order to LCSC Hong Kong warehouse (SF Express, 1.87 kg) | 1 | 7.13 | 7.13 | JLCPCB |
+| 59 | Shipping: LCSC Global Direct to Saudi (combined with JLC box) | 1 | 19.49 | 19.49 | LCSC |
+| 60 | Shipping: Amazon.sa battery delivery | 1 | 3.2 | 3.2 | Amazon.sa |
+| | **Total incl. shipping** | | | **501.89** | |
