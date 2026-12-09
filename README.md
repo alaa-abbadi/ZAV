@@ -114,7 +114,7 @@ Built by [Alaa Abbadi](https://github.com/alaa-abbadi).
 | 20 | 18-in-1 wire stripper / crimper | 1 | 6.85 | 6.85 | [AliExpress](https://www.aliexpress.com/item/1005010326441091.html) |
 | 21 | Heat shrink tubing kit (127 pcs) | 1 | 3.73 | 3.73 | [AliExpress](https://www.aliexpress.com/item/1005007103309007.html) |
 | 22 | ANENG SZ308 multimeter | 1 | 7.65 | 7.65 | [AliExpress](https://www.aliexpress.com/item/1005007428133018.html) |
-| 23 | ESP32 DevKit 30-pin WROOM-32 (Shutao, 2-pack, 1 spare) | 1 | 17.07 | 17.07 | [Amazon.sa](https://www.amazon.sa/s?k=Shutao+ESP32+30pin+WROOM-32) |
+| 23 | ESP32 dev board 30-pin WROOM-32, USB-C (Shutao 2-set, 1 spare) | 1 | 21.67 | 21.67 | [Amazon.sa](https://www.amazon.sa/s?k=Shutao+ESP32+2Set+30Pin+Type-C) |
 | 24 | 3S LiPo 2200 mAh, XT60 (SAK) | 1 | 34.13 | 34.13 | [Amazon.sa](https://www.amazon.sa/s?k=SAK+3S+2200mAh+XT60) |
 | 25 | KASTWAVE B3AC 2S/3S LiPo balance charger | 1 | 19.58 | 19.58 | [Amazon.sa](https://www.amazon.sa/s?k=KASTWAVE+B3AC+LiPo+charger) |
 | 26 | LiPo fireproof bag, 125 x 64 x 50 mm | 1 | 5.28 | 5.28 | [AliExpress](https://www.aliexpress.com/item/1005004613933351.html) |
@@ -152,4 +152,4 @@ Built by [Alaa Abbadi](https://github.com/alaa-abbadi).
 | 58 | Shipping: JLC order to LCSC Hong Kong warehouse (SF Express, 1.87 kg) | 1 | 7.13 | 7.13 | JLCPCB |
 | 59 | Shipping: LCSC Global Direct to Saudi (combined with JLC box) | 1 | 19.49 | 19.49 | LCSC |
 | 60 | Shipping: Amazon.sa battery delivery | 1 | 3.2 | 3.2 | Amazon.sa |
-| | **Total incl. shipping** | | | **491.17** | |
+| | **Total incl. shipping** | | | **495.77** | |
